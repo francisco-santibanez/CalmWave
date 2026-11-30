@@ -87,3 +87,9 @@ https://www.amazon.se/s?k=MSA311&crid=2MM7LJI8POKWB&sprefix=msa311%2Caps%2C252&r
 
 6 axis Accelerometer module (MPU6050)
 https://www.amazon.se/s?k=MPU6050&crid=1H7MIQCL34XMS&sprefix=mpu6050%2Caps%2C165&ref=nb_sb_noss_1
+
+150 – 200 mah
+https://www.amazon.se/s?k=250+%E2%80%93+300+mah&crid=2MRS7HRRLH7YC&sprefix=%2Caps%2C180&ref=nb_sb_ss_recent_4_0_recent
+
+250 – 300 mah
+https://www.amazon.se/s?k=150+%E2%80%93+200+mah&crid=CTLA0SLD55JP&sprefix=%2Caps%2C178&ref=nb_sb_ss_recent_3_0_recent
