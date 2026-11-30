@@ -5,6 +5,6 @@
 - Finns många olika färdiga modeller för wristbands online.
 - Verkar vara vanligt att göra ett TPU-band och använt PLA-stift
 - CAD - solid works på datorerna i verkstan och kanske på plan 3 och 5 i skolan (iallafall i ingenjörernas salar)
-
+<br><br>
 **3D - prints**  
 https://www.printables.com/model/525701-mi-smart-band-6  
