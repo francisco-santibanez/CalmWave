@@ -7,4 +7,8 @@
 - CAD - solid works på datorerna i verkstan och kanske på plan 3 och 5 i skolan (iallafall i ingenjörernas salar)
 <br><br>
 **3D - prints**  
-https://www.printables.com/model/525701-mi-smart-band-6  
+https://www.printables.com/model/525701-mi-smart-band-6
+
+<br><br>  
+
+https://www.figma.com/design/JHyr8PnwKDibaN5Gv1gTkC/ite130-grupp-sensor?node-id=2-2&t=F4JdYyeSVFpEDGIT-1
