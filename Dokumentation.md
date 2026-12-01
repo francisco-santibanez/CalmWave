@@ -25,3 +25,8 @@ https://www.chartjs.org/docs/latest/samples/other-charts/combo-bar-line.html
 - Gruppen satt eget mål att vara klar 14/12
 <br><br>
 - 
+
+## MAX30101
+EmotiBit_MAX30101
+https://github.com/EmotiBit/EmotiBit_MAX30101/blob/master/README.md
+--
