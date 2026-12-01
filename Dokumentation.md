@@ -15,6 +15,10 @@ https://www.figma.com/design/JHyr8PnwKDibaN5Gv1gTkC/ite130-grupp-sensor?node-id=
 
 <br><br>  
 
+## ChartJs
+https://www.chartjs.org/docs/latest/samples/other-charts/combo-bar-line.html
+--
+
 **Tidsplan**  
 - Presentation 17/12
 - Klart senast 16/12
