@@ -12,3 +12,12 @@ https://www.printables.com/model/525701-mi-smart-band-6
 <br><br>  
 
 https://www.figma.com/design/JHyr8PnwKDibaN5Gv1gTkC/ite130-grupp-sensor?node-id=2-2&t=F4JdYyeSVFpEDGIT-1
+
+<br><br>  
+
+**Tidsplan**  
+- Presentation 17/12
+- Klart senast 16/12
+- Gruppen satt eget mäl att vara klar 14/12
+<br><br>
+- 
