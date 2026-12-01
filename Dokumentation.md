@@ -29,4 +29,7 @@ https://www.chartjs.org/docs/latest/samples/other-charts/combo-bar-line.html
 ## MAX30101
 EmotiBit_MAX30101
 https://github.com/EmotiBit/EmotiBit_MAX30101/blob/master/README.md
+
+**Hookup gudie**
+https://learn.sparkfun.com/tutorials/max30105-particle-and-pulse-ox-sensor-hookup-guide
 --
