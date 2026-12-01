@@ -18,6 +18,6 @@ https://www.figma.com/design/JHyr8PnwKDibaN5Gv1gTkC/ite130-grupp-sensor?node-id=
 **Tidsplan**  
 - Presentation 17/12
 - Klart senast 16/12
-- Gruppen satt eget mäl att vara klar 14/12
+- Gruppen satt eget mål att vara klar 14/12
 <br><br>
 - 
