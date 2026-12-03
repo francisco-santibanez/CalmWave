@@ -54,12 +54,6 @@ CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skold
 Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avgöra hur eleven mår eller vilken åtgärd som behövs.  
 <br><br>
 
-## Användare och sammanhang
-
-Den primära målgruppen är ungdomar med ADHD i skolmiljö. Eftersom ADHD påverkar individer på olika sätt har eleverna olika behov och kan reagera olika på exempelvis ljud, sociala situationer, skoluppgifter och förändringar i vardagen.
-
-De sekundära användarna är lärare/vårdnadshavare och annan ansvarig skolperson som kan använda informationen för att bättre förstå elevens behov och de stöd vid rätt tillfälle.
-
 ## Visualisering
 
 Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om att omvandla rå sensordata till begriplig, kontextanpassad information med tydlig hierarki och låg kognitiv belastning. Systemet utgår från **en sensor** som fångar upp kroppens mätvärden (såsom puls) och fördelar samma data i **tre rollanpassade vyer**:
