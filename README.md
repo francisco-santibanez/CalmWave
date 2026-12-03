@@ -18,6 +18,8 @@ Systemet ska använda sensorer för att samla in information om kropppens reakti
 
 Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar som eventuellt kan vara kopplade till stress eller överbelastning. Mätvärden kan däremot inte ensamma avgöra vad eleven känner.
 
+## Systemet
+
 ## Användare och sammanhang
 
 Den primära målgruppen är ungdomar med ADHD i skolmiljö. Eftersom ADHD påverkar individer på olika sätt har eleverna olika behov och kan reagera olika på exempelvis ljud, sociala situationer, skoluppgifter och förändringar i vardagen.
