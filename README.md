@@ -18,7 +18,7 @@ Systemet ska använda sensorer för att samla in information om kropppens reakti
 - EDA-sensor: kan mäta förändringar i hudens elektriska aktivitet.
 
 Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar som eventuellt kan vara kopplade till stress eller överbelastning. Mätvärden kan däremot inte ensamma avgöra vad eleven känner.
-
+<br><br>
 ## Systemet
 <img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />  
 <br><br>  
