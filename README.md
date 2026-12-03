@@ -62,20 +62,19 @@ De sekundära användarna är lärare/vårdnadshavare och annan ansvarig skolper
 
 ## Visualisering
 
-Systemet utgår från **en sensor** som mäter kroppens signaler (såsom puls) hos eleven och fördelar denna data till **tre rollanpassade vyer** beroende på vem som använder systemet och vilken situation personen befinner sig i:
+Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om att omvandla rå sensordata till begriplig, kontextanpassad information med tydlig hierarki och låg kognitiv belastning. Systemet utgår från **en sensor** som fångar upp kroppens mätvärden (såsom puls) och fördelar samma data i **tre rollanpassade vyer**:
 
-* **Lärare (laptop/iPad):** En dashboard med graf över elevens puls över tid och en översikt över förändringar i kroppens mätvärden under skoldagen. Tydliga färgmarkeringar visar när värden avviker från elevens vanliga nivå, och notiser uppmärksammar läraren när något behöver följas upp – till exempel: *"Förändringar i elevens mätvärden har registrerat. Kontrollera om eleven behöver stöd eller en paus"*.
-* **Skolelev:** En lugn, avskalad vy utan komplexa grafer eller stressande varningsmarkeringar, där sensordata som indikerar behov av återhämtning kan leda till en aktivitet som hjälper hjärnan att varva ner – såsom ett pussel eller ett flash-card.
-* **Vårdnadshavare (mobil):** En mobilvy med grafer, diagram och dagöversikt baserad på dagens sensordata, med klickbara avvikelser och förklarande information som ger sammanhang över tid.
+* **Lärare (laptop/iPad):** Dashboard med pulsgraf över tid, dagsöversikt, tydliga färgmarkeringar vid avvikelser från elevens normalnivå samt notiser för uppföljning – t.ex.: *"Förändringar i elevens mätvärden har registrerat. Kontrollera om eleven behöver stöd eller en paus"*.
+* **Skolelev:** Avskalad och lugn vy utan komplexa grafer eller stressande varningsmarkeringar, där behov av återhämtning möts med en enkel aktivitet som hjälper hjärnan att koppla av – såsom ett pussel eller ett flash-card.
+* **Vårdnadshavare (mobil):** Mobilvy med grafer, diagram och dagöversikt över skoldagen, klickbara avvikelser och förklarande information som skapar sammanhang.
 
 ## Förväntat resultat och nytta
 
-Genom att koppla **en sensor** till **tre separata vyer** kan samma mätdata fylla olika, kompletterande funktioner i elevens vardag:
+Med **en sensor** kopplad till **tre informationsdesignade vyer** får varje roll information och stöd anpassat efter sin situation:
 
-* **För eleven:** Tidigare uppmärksamhet när stress eller överstimulering byggs upp i skolan, samt enkla verktyg (som pussel eller flash-cards) för att koppla av hjärnan utan att mötas av teknisk eller stressande information.
-* **För lärare och skolpersonal:** Tydligare och snabbare signaler i klassrummet om när en elev kan behöva en paus eller riktat stöd, anpassat efter att ADHD påverkar individer på olika sätt.
-* **För vårdnadshavare:** En samlad bild av hur skoldagen och olika händelser påverkar elevens mätvärden genom grafer, diagram och information i mobilen, vilket stärker kommunikationen kring elevens behov.
-* **För helheten:** Ett sammanhängande stöd där samma sensordata omsätts i omedelbar handling i skolan, lugn återhämtning för eleven och överblick/sammanhang för vårdnadshavare – alltid som ett stöd för mänsklig bedömning, inte en ersättning.
-
+* **Elev:** Tidigare stöd vid stress eller överstimulering och lugnande verktyg (pussel/flash-cards) utan tekniskt brus.
+* **Lärare/skola:** Tydligare och snabbare signaler om behov av paus eller stöd i klassrummet vid individuella ADHD-behov.
+* **Vårdnadshavare:** Bättre överblick och förståelse för hur skoldagen påverkar mätvärdena, som stöd för dialog och sammanhang.
+* **Helhet:** En brygga mellan fysiologisk mätdata och mänsklig bedömning – där rätt information i rätt form underlättar stöd i rätt tid.
 
 
