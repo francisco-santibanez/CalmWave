@@ -16,32 +16,29 @@ CalmWave riktar sig främst till ungdomar med ADHD. Systemets användare är lä
 Elever med AHDH kan ha olika behov och reagera olika på exempelvis ljud, sociala situationer och skoluppgifter. Därför behöver CalmWave anpassas efter varje elev.
 
 Systemet ska kunna användas för att ge lärare och vårdnadshavare bättre förståelse för elevens behov och hjälpa dem att ge stöd vid rätt tillfälle.
-## Sensorer och teknik
+<br><br>
 
-Systemet ska använda sensorer för att samla in information om kroppens reaktioner:
-
-///
-## Pulsensor sensor MAX30102
+## Pulssensor MAX30102
 Den sensor som vi har valt att använda heter MAX30102. Det är en optisk sensor som kan mäta hjärtfrekvens genom att använda rött och infrarött ljus. Ljuset skickas genom huden och sensorn analyserar hur ljuset absorberas av blodflödet. 
 
-## Vi valde den här sensorn av flera anledningar. 
+### Vi valde den här sensorn av flera anledningar. 
 1. För det första har den en låg kostnad, vilket gör den lämplig för ett studentprojekt. 
 2. För det andra är den enkel att integrera med vår hårdvara, en NodeMCU 1.0 (ESP-8266 Module), via I2C-kommunikation.
 
-Den data som samlas in av sensorn skickas vidare genom systemet enligt följande flöde:
+- Den data som samlas in av sensorn skickas vidare genom systemet enligt följande flöde:
 MAX30102 → NodeMCU → HTTP eller MQTT → JavaScript-dashboard
 
-## Komplement till anhörig
+### Komplement till anhörig
 Tanken är att sensordatan ska fungera som ett komplement till lärarens egna observationer, inte som en ersättning. Genom att kombinera lärarens erfarenhet med den information som visualiseras i systemet kan man få ett bättre underlag för att uppmärksamma situationer som kan behöva följas upp. 
 
 Sensorn samlar in data, men visualiseringen hjälper användaren att omvandla data till kunskap.
 
-<img width="1500" height="1080" alt="sensoor" src="https://github.com/user-attachments/assets/18d6608b-743d-49ca-aaf5-dcf2962e7506" />
+<img width="1000" height="1000" alt="sensoor" src="https://github.com/user-attachments/assets/18d6608b-743d-49ca-aaf5-dcf2962e7506" />
 
-///
+<br><br>
 
 ## Systemet
-<img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />  
+<img width="1000" height="1000" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />  
 <br><br>  
 
 CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skoldagen, samt en tillhörande app. Armbandet ska samla in kroppsliga mätvärden som sedan presenteras i appen.
