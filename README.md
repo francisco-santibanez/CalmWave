@@ -34,7 +34,7 @@ CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skold
 5. Eleven kan också få hjälp genom appen i form av tips, mindre spel eller genom att be läraren om hjälp.
 
 Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avgöra hur eleven mår eller vilken åtgärd som behövs.  
-
+<br><br>
 
 ## Användare och sammanhang
 
