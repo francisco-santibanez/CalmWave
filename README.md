@@ -20,8 +20,7 @@ Systemet ska använda sensorer för att samla in information om kropppens reakti
 Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar som eventuellt kan vara kopplade till stress eller överbelastning. Mätvärden kan däremot inte ensamma avgöra vad eleven känner.
 
 ## Systemet
-<img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />
-
+<img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />  
 
 
 CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skoldagen, samt en tillhörande app. Armbandet ska samla in kroppsliga mätvärden som sedan presenteras i appen.
@@ -34,8 +33,7 @@ CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skold
 4. Läraren följer upp med eleven för att undersöka om en paus, anpassning eller annat stöd behövs.
 5. Eleven kan också få hjälp genom appen i form av tips, mindre spel eller genom att be läraren om hjälp.
 
-Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avgöra hur eleven mår eller vilken åtgärd som behövs.
-
+Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avgöra hur eleven mår eller vilken åtgärd som behövs.  
 
 
 ## Användare och sammanhang
