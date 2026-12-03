@@ -4,10 +4,18 @@
 
 ## Syfte
 
-CalmWave är ett digitalt stödsystem som utvecklas för ungdomar med ADHD. Syftet är att hjälpa lärare att uppmärksamma fysiologiska förändringar som kan vara kopplade till stress eller överbelastning under skoldagen. Genom att samla in och visualisera kroppsliga signaler kan systemet ge lärare bättre förutsättningar att förstå nä en elev eventuellt behöver en paus, anpassning eller extra stöd.
+CalmWave är ett digitalt stödsystem som ska hjälpa lärare och vårdnadshavare att uppmärksamma ungdomar med ADHD som kan behöva extra stöd under skoldagen. 
+Genom att visa förändringar i elevens kroppsliga reaktioner ska systemet göra det lättare att förstå när eleven eventuellt behöver en paus, anpassning eller extra stöd.
 
-CalmWave ska fungera som ett kompletterande stöd och inte som ett verktyg för att diagnotisera ADHD.
+CalmWave ska fungera som ett hjälpmedel och inte som ett verktyg för att diagnostisera eller bedöma eleven. 
 
+## Analys av användare och kontext
+
+CalmWave riktar sig främst till ungdomar med ADHD. Systemets användare är lärare och vårdnadshavare som behöver kunna följa och förstå information om elevens kroppsliga reaktioner.
+
+Elever med AHDH kan ha olika behov och reagera olika på exempelvis ljud, sociala situationer och skoluppgifter. Därför behöver CalmWave anpassas efter varje elev.
+
+Systemet ska kunna användas för att ge lärare och vårdnadshavare bättre förståelse för elevens behov och hjälpa dem att ge stöd vid rätt tillfälle.
 ## Sensorer och teknik
 
 Systemet ska använda sensorer för att samla in information om kropppens reaktioner:
