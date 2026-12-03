@@ -23,6 +23,7 @@ Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar 
 <img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />
 
 
+
 CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skoldagen, samt en tillhörande app. Armbandet ska samla in kroppsliga mätvärden som sedan presenteras i appen.
 
 **Systemets funktion:**
@@ -34,6 +35,7 @@ CalmWave ska bestå av ett sensorarmband/smartklocka som eleven bär under skold
 5. Eleven kan också få hjälp genom appen i form av tips, mindre spel eller genom att be läraren om hjälp.
 
 Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avgöra hur eleven mår eller vilken åtgärd som behövs.
+
 
 
 ## Användare och sammanhang
