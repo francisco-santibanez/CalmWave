@@ -22,6 +22,10 @@ Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar 
 ## Systemet
 <img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />
 
+- Systemet består av ett armband/klocka med sensorer som är kopplade till en app.
+- Appen är för barnet och föräldrar samt lärare.
+- Vid ändrignar som t.ex. förhöjd puls får lärare en notis.
+
 
 ## Användare och sammanhang
 
