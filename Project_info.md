@@ -1,3 +1,8 @@
+länk till Repo:
+https://github.com/Usagiyojimbo3/Repo/tree/main/Chart_pro
+
+---
+
 Video som förklarar hur sensor fungerar
 https://www.youtube.com/watch?v=YjM_bvzwwRc
 
