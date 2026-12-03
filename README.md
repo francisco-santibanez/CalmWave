@@ -1,3 +1,4 @@
+<img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />
 # ❤️ CalmWave | Projektbeskrivning
 
 
