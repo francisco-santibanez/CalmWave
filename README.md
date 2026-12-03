@@ -21,6 +21,8 @@ Genom att kombinera olika mätvärden kan systemet uppmärksamma förändringar 
 
 ## Systemet
 <img width="2560" height="1920" alt="smart watch diy" src="https://github.com/user-attachments/assets/32b865e8-5061-4cd5-8bae-e60b938edddf" />
+
+
 ## Användare och sammanhang
 
 Den primära målgruppen är ungdomar med ADHD i skolmiljö. Eftersom ADHD påverkar individer på olika sätt har eleverna olika behov och kan reagera olika på exempelvis ljud, sociala situationer, skoluppgifter och förändringar i vardagen.
