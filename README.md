@@ -50,26 +50,22 @@ Den primära målgruppen är ungdomar med ADHD i skolmiljö. Eftersom ADHD påve
 
 De sekundära användarna är lärare/vårdnadshavare och annan ansvarig skolperson som kan använda informationen för att bättre förstå elevens behov och de stöd vid rätt tillfälle.
 
-## Visualisering och information
+## Visualisering
 
-Informationen från sensorerna ska visas i en digital dashboard som är anpassad för lärare. 
+Systemet utgår från **en sensor** som mäter kroppens signaler (såsom puls) hos eleven och fördelar denna data till **tre rollanpassade vyer** beroende på vem som använder systemet och vilken situation personen befinner sig i:
 
-Dashboarden ska innehålla:
+* **Lärare (laptop/iPad):** En dashboard med graf över elevens puls över tid och en översikt över förändringar i kroppens mätvärden under skoldagen. Tydliga färgmarkeringar visar när värden avviker från elevens vanliga nivå, och notiser uppmärksammar läraren när något behöver följas upp – till exempel: *"Förändringar i elevens mätvärden har registrerat. Kontrollera om eleven behöver stöd eller en paus"*.
+* **Skolelev:** En lugn, avskalad vy utan komplexa grafer eller stressande varningsmarkeringar, där sensordata som indikerar behov av återhämtning kan leda till en aktivitet som hjälper hjärnan att varva ner – såsom ett pussel eller ett flash-card.
+* **Vårdnadshavare (mobil):** En mobilvy med grafer, diagram och dagöversikt baserad på dagens sensordata, med klickbara avvikelser och förklarande information som ger sammanhang över tid.
 
-- En graf som visar elevens puls över tid.
-- En översikt över förändringar i kroppens mätvärden under skoldagen.
-- Tydlig färgmarkeringar när värden avviker från elevens vanliga nivå.
-- Notiser som uppmärksammar läraren på förändringar som kan behöva följas upp.
+## Förväntat resultat och nytta
 
-Exempel på en notis kan vara: "Förändringar i elevens mätvärden har registrerat. Kontrollera om eleven behöver stöd eller en paus".
+Genom att koppla **en sensor** till **tre separata vyer** kan samma mätdata fylla olika, kompletterande funktioner i elevens vardag:
 
-## Från data till kunskap
+* **För eleven:** Tidigare uppmärksamhet när stress eller överstimulering byggs upp i skolan, samt enkla verktyg (som pussel eller flash-cards) för att koppla av hjärnan utan att mötas av teknisk eller stressande information.
+* **För lärare och skolpersonal:** Tydligare och snabbare signaler i klassrummet om när en elev kan behöva en paus eller riktat stöd, anpassat efter att ADHD påverkar individer på olika sätt.
+* **För vårdnadshavare:** En samlad bild av hur skoldagen och olika händelser påverkar elevens mätvärden genom grafer, diagram och information i mobilen, vilket stärker kommunikationen kring elevens behov.
+* **För helheten:** Ett sammanhängande stöd där samma sensordata omsätts i omedelbar handling i skolan, lugn återhämtning för eleven och överblick/sammanhang för vårdnadshavare – alltid som ett stöd för mänsklig bedömning, inte en ersättning.
 
-Genom att omvandla sensordata till tydliga grafer och information kan CalmWave hjälpa lärare att upptäcka mönster och förändringar över tid. Informationen kan användas som ett underlag för samtal med eleven och för att förstå vilka situationer som eventuellt kan innebära ett större behov av stöd.
 
-Systemet ska ta hänsyn till att varje elev är individuell. Därför ska mätvärden jämföras med elevens egna vanliga nivåer istället för att använda samma gränsvärden för alla.
-
-## Teknisk utveckling
-
-Vi kommer att undersöka vilka sensorer som passar bäst för projektet och hur de kan kopplas till en digital visualisering med JavaScript.
 
