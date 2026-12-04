@@ -64,6 +64,13 @@ Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om at
 * **Skolelev:** Avskalad och lugn vy utan komplexa grafer eller stressande varningsmarkeringar, där behov av återhämtning möts med en enkel aktivitet som hjälper hjärnan att koppla av – såsom ett pussel eller ett flash-card.
 * **Vårdnadshavare (mobil):** Mobilvy med grafer, diagram och dagöversikt över skoldagen, klickbara avvikelser och förklarande information som skapar sammanhang.
 
+## Tidsplan
+
+Presentation 17/12
+Klart senast 16/12
+Gruppen satt eget mål att vara klar 14/12
+
+
 ## Förväntat resultat och nytta
 
 Med **en sensor** kopplad till **tre informationsdesignade vyer** får varje roll information och stöd anpassat efter sin situation:
