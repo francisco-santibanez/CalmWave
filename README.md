@@ -66,9 +66,9 @@ Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om at
 
 ## Tidsplan
 
-Presentation 17/12
-Klart senast 16/12
-Gruppen satt eget mål att vara klar 14/12
+- Presentation 17/12
+- Klart senast 16/12
+- Gruppen satt eget mål att vara klar 14/12
 
 
 ## Förväntat resultat och nytta
