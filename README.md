@@ -33,7 +33,9 @@ Tanken är att sensordatan ska fungera som ett komplement till lärarens egna ob
 
 Sensorn samlar in data, men visualiseringen hjälper användaren att omvandla data till kunskap.
 
-<img width="1000" height="1000" alt="sensoor" src="https://github.com/user-attachments/assets/18d6608b-743d-49ca-aaf5-dcf2962e7506" />
+
+<img width="447" height="447" alt="images (1) copy" src="https://github.com/user-attachments/assets/e39d4e18-307c-41ca-b194-199bc4de2ba4" />
+<img width="550" height="439" alt="Light_source" src="https://github.com/user-attachments/assets/f5d97981-e5e6-492a-bc66-0b2b2d2237b9" />
 
 <br><br>
 
