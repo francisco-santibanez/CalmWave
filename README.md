@@ -86,7 +86,7 @@ Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att
 - Anpassningar och stödinsatser som elever har upplevt som hjälpsamma.
 - Erfarenheter av när och hur olika stödinsatser kan prövas.
 
-Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.
+Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.  
 <br>
 
 **Vad kunskapen innebär för CalmWave**  
