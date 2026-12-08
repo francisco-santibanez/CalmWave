@@ -74,6 +74,7 @@ CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse
 - **Tolkning & sammanhang:** Läraren följer upp förändringarna genom egna observationer och samtal med eleven. Informationen kan då kopplas till exempel en skoluppgift, ljudmiljön eller en social situation.
 - **Kunskap om elevens behov:** När informationen sätts i sitt sammanhang kan den bidra till förståelse för vilka situationer eleven upplever som påfrestande och när en paus, anpassning eller extra stöd kan behövas.
 - **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
+<br>
 
 **Återanvändning av kunskapen**  
 Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att sammanställa erfarenheter från flera situationer och elever kan skolan bygga upp en gemensam kunskapsgrund om behov och möjliga stödinsatser. 
