@@ -68,7 +68,7 @@ Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om at
 ## Från sensor till kunskap  
 CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse för när och i vilka situationer en elev kan behöva stöd under skoldagen. Kunskapen skapas genom att sensordata bearbetas och visualiseras, för att sedan tolkas tillsammmans med lärarens observationer och elevens egna upplevelser.
 
-Målet är även att använda tidigare insamlad data för att upptäcka återkommande mönster och kunna förutse när under skoldagen en elev kan behöva extra stöd.
+Målet är även att använda tidigare insamlad data för att upptäcka återkommande mönster och kunna förutse när under skoldagen en elev kan behöva extra stöd.  
 Erfarenheterna ska även kunna bidra till en gemensam kunskapsgrund som kan användas för att stödja andra elever.  
 <br>
 
