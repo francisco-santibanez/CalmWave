@@ -77,6 +77,7 @@ Erfarenheterna ska även kunna bidra till en gemensam kunskapsgrund som kan anv�
 - **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer. Genom grafer, markeringar och översikter blir det lättare att upptäcka förändringar och återkommande mönster.
 - **Tolkning & sammanhang:** Läraren följer upp förändringarna genom egna observationer och samtal med eleven. Informationen kan då kopplas till exempel en skoluppgift, ljudmiljön eller en social situation.
 - **Kunskap om elevens behov:** När informationen sätts i sitt sammanhang kan den bidra till förståelse för vilka situationer eleven upplever som påfrestande och när en paus, anpassning eller extra stöd kan behövas.
+- **Förutse möjliga tödbehov:** Genom att analysera elevens data över flera skoldagar vill vi kunna identifiera tidpunkter och situationer då pulsen brukar öka. Tillsammans med tidigare observationer om elevens upplevelser kan dessa mönster ge en indikation på när extra stöd kan behöva planeras i förväg.
 - **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
 <br>
 
@@ -85,9 +86,10 @@ Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att
 
 *Denna kunskapsgrund kan innehålla:*
 - Återkommande situationer som olika elever beskriver som påfrestande.
+- Tidpunkter och aktivitet då förändringar i puls brukar förekomma.
 - Möster i sensordata som kan vara värdefulla att kolla upp.
 - Anpassningar och stödinsatser som elever har upplevt som hjälpsamma.
-- Erfarenheter av när och hur olika stödinsatser kan prövas.
+- Erfarenheter av hur stöd kan planeras och erbjudas i förväg.
 
 Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.  
 <br>
@@ -97,6 +99,8 @@ Kunskapen i CalmWave är en växande förståelse för elevers behov och hur st�
 
 *Sytemet ska bidra till att:*
 - Uppmärksamma situationer som kan behöva följas upp.
+- Förtydliga tidpunkter under skoldagen som en elevs puls brukar gå upp.
+- Ge underlag för att förutse möjliga stödbehov och planera stöd i förväg.
 - Ge ett bättre underlag för samtal med elever.
 - Stödja individuella anpassningar under skoldagen.
 - Ta vara på vad erfarenheter som kan hjälpa andra elever.
