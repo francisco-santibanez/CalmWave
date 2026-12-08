@@ -76,7 +76,8 @@ CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse
 - **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
 
 **Återanvändning av kunskapen**
-Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att sammanställa erfarenheter från flera situationer och elever kan skolan bygga upp en gemensam kunskapsgrund om behov och möjliga stödinsatser.  
+Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att sammanställa erfarenheter från flera situationer och elever kan skolan bygga upp en gemensam kunskapsgrund om behov och möjliga stödinsatser. 
+
 *Denna kunskapsgrund kan innehålla:*
 - Återkommande situationer som olika elever beskriver som påfrestande.
 - Möster i sensordata som kan vara värdefulla att kolla upp.
