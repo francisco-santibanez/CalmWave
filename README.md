@@ -87,12 +87,16 @@ Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att
 - Erfarenheter av när och hur olika stödinsatser kan prövas.
 
 Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.
+<br>
 
-**Vad kunskapen innebär för CalmWave**
+**Vad kunskapen innebär för CalmWave**  
 Kunskapen i CalmWave är en växande förståelse för elevers behov och hur stöd kan utformas.
 
 *Sytemet ska bidra till att:*
-- b
+- Uppmärksamma situationer som kan behöva följas upp.
+- Ge ett bättre underlag för samtal med elever.
+- Stödja individuella anpassningar under skoldagen.
+- Ta vara på vad erfarenheter som kan hjälpa andra elever.
 
 ## Tidsplan
 
