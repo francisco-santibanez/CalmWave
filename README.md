@@ -64,6 +64,14 @@ Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om at
 * **Skolelev:** Avskalad och lugn vy utan komplexa grafer eller stressande varningsmarkeringar, där behov av återhämtning möts med en enkel aktivitet som hjälper hjärnan att koppla av – såsom ett pussel eller ett flash-card.
 * **Vårdnadshavare (mobil):** Mobilvy med grafer, diagram och dagöversikt över skoldagen, klickbara avvikelser och förklarande information som skapar sammanhang.
 
+<br><br>
+## Från sensor till kunskap  
+CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse för när och i vilka situationer en elev kan behöva stöd under skoldagen. 
+
+## Hur data blir till kunskap
+- **Sensor & data:** Pulssensorn MAX30102 samlar in mätvärden som används för att beräkna elevens puls. Dessa värden är grunden för systemets information, men berättar inte i sig hur eleven mår.
+- **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer. Genom grafer, markeringar och översikter blir det lättare att upptäcka förändringar och återkommande mönster.
+
 ## Tidsplan
 
 - Presentation 17/12
