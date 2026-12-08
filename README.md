@@ -104,7 +104,7 @@ Kunskapen i CalmWave är en växande förståelse för elevers behov och hur st�
 - Ge ett bättre underlag för samtal med elever.
 - Stödja individuella anpassningar under skoldagen.
 - Ta vara på vad erfarenheter som kan hjälpa andra elever.
-<br>>br>
+<br><br>
 
 ## Tidsplan
 
