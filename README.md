@@ -68,12 +68,19 @@ Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om at
 ## Från sensor till kunskap  
 CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse för när och i vilka situationer en elev kan behöva stöd under skoldagen. Kunskapen skapas genom att sensordata bearbetas och visualiseras, för att sedan tolkas tillsammmans med lärarens observationer och elevens egna upplevelser. Erfarenheterna ska även kunna bidra till en gemensam kunskapsgrund som kan användas för att stödja andra elever.
 
-## Hur data blir till kunskap
+**Hur data blir till kunskap**
 - **Sensor & data:** Pulssensorn MAX30102 samlar in mätvärden som används för att beräkna elevens puls. Dessa värden är grunden för systemets information, men berättar inte i sig hur eleven mår.
 - **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer. Genom grafer, markeringar och översikter blir det lättare att upptäcka förändringar och återkommande mönster.
 - **Tolkning & sammanhang:** Läraren följer upp förändringarna genom egna observationer och samtal med eleven. Informationen kan då kopplas till exempel en skoluppgift, ljudmiljön eller en social situation.
 - **Kunskap om elevens behov:** När informationen sätts i sitt sammanhang kan den bidra till förståelse för vilka situationer eleven upplever som påfrestande och när en paus, anpassning eller extra stöd kan behövas.
 - **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
+
+**Återanvändning av kunskapen**
+Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att sammanställa erfarenheter från flera situationer och elever kan skolan bygga upp en gemensam kunskapsgrund om behov och möjliga stödinsatser.  
+*Denna kunskapsgrund kan innehålla:*
+- Återkommande situationer som olika elever beskriver som påfrestande.
+- Möster i sensordata som kan vara värdefulla att kolla upp.
+- 
 
 ## Tidsplan
 
