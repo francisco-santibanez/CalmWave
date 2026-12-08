@@ -106,11 +106,21 @@ Kunskapen i CalmWave är en växande förståelse för elevers behov och hur st�
 - Ta vara på vad erfarenheter som kan hjälpa andra elever.
 <br><br>
 
-## Tidsplan
+## Tidsplan – CalmWave
 
-- Presentation 17/12
-- Klart senast 16/12
-- Gruppen satt eget mål att vara klar 14/12
+| Datum | Aktivitet | Milstolpe / Leverans |
+| :--- | :--- | :--- |
+| **7 dec** | Planera projektet och fördela arbetsuppgifter | |
+| **8 dec** | Samla in inspiration och undersöka möjliga visualiseringar | |
+| **9 dec** | Diskutera projektets funktioner och bestämma vad dashboarden ska innehålla | Bestämt innehåll |
+| **10 dec** | Välja och bestämma visualisering | |
+| **11 dec** | Skapa skiss av CalmWave dashboard | |
+| **12 dec** | Utveckla prototypen | |
+| **13 dec** | Förbättra design och visualisering | Sensorerna kommer |
+| **14 dec** | Färdigställa projektet och dokumentationen | |
+| **15 dec** | Kontrollera och göra sista ändringar | |
+| **16 dec** | Slutkontroll och färdigställande | |
+| **17 dec** | Presentation av CalmWave | Slutpresentation |
 
 
 ## Förväntat resultat och nytta
