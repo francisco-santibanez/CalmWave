@@ -71,6 +71,9 @@ CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse
 ## Hur data blir till kunskap
 - **Sensor & data:** Pulssensorn MAX30102 samlar in mätvärden som används för att beräkna elevens puls. Dessa värden är grunden för systemets information, men berättar inte i sig hur eleven mår.
 - **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer. Genom grafer, markeringar och översikter blir det lättare att upptäcka förändringar och återkommande mönster.
+- **Tolkning & sammanhang:** Läraren följer upp förändringarna genom egna observationer och samtal med eleven. Informationen kan då kopplas till exempel en skoluppgift, ljudmiljön eller en social situation.
+- **Kunskap om elevens behov:** När informationen sätts i sitt sammanhang kan den bidra till förståelse för vilka situationer eleven upplever som påfrestande och när en paus, anpassning eller extra stöd kan behövas.
+- **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
 
 ## Tidsplan
 
