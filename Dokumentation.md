@@ -30,6 +30,9 @@ https://www.chartjs.org/docs/latest/samples/other-charts/combo-bar-line.html
 EmotiBit_MAX30101
 https://github.com/EmotiBit/EmotiBit_MAX30101/blob/master/README.md
 
+MAX30102
+https://github.com/meghabnair02-ux/IoT-Health-Monitoring-System
+
 **Hookup gudie**
 
 https://learn.sparkfun.com/tutorials/max30105-particle-and-pulse-ox-sensor-hookup-guide
