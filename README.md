@@ -81,6 +81,15 @@ Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att
 *Denna kunskapsgrund kan innehålla:*
 - Återkommande situationer som olika elever beskriver som påfrestande.
 - Möster i sensordata som kan vara värdefulla att kolla upp.
+- Anpassningar och stödinsatser som elever har upplevt som hjälpsamma.
+- Erfarenheter av när och hur olika stödinsatser kan prövas.
+
+Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.
+
+**Vad kunskapen innebär för CalmWave**
+Kunskapen i CalmWave är en växande förståelse för elevers behov och hur stöd kan utformas.
+
+*Sytemet ska bidra till att:*
 - 
 
 ## Tidsplan
