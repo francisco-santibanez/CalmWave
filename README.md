@@ -104,6 +104,9 @@ Kunskapen i CalmWave är en växande förståelse för elevers behov och hur st�
 - Ge ett bättre underlag för samtal med elever.
 - Stödja individuella anpassningar under skoldagen.
 - Ta vara på vad erfarenheter som kan hjälpa andra elever.
+
+En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte på egen hand avgöra hur en elev mår, ställa en diagnos eller bestämma vilka åtgärder som behövs. Förutsägelser utifrån tidigare data ska ses som indikationer att följa upp, eftersom ett återkommande pulsmönster inte säkert innebär att eleven behöver stöd vid nästa tillfälle. Samma pulsmönter kan också betyda olika saker för olika elever.  
+
 <br><br>
 
 ## Tidsplan – CalmWave
