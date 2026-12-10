@@ -120,7 +120,7 @@ En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte p
 | **11 dec** | Skapa skiss av CalmWave dashboard | |
 | **12 dec** | Utveckla prototypen | |
 | **13 dec** | Förbättra design och visualisering | Sensorerna kommer |
-| **14 dec** | Färdigställa projektet och dokumentationen | |
+| **14 dec** | Färdigställa projektet och dokumentationen. Börja arbete med sensorerna | |
 | **15 dec** | Kontrollera och göra sista ändringar | |
 | **16 dec** | Slutkontroll och färdigställande | |
 | **17 dec** | Presentation av CalmWave | Slutpresentation |
