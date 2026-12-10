@@ -43,7 +43,14 @@ canvas {
   height: auto;
 }
 ```
-## JavaScript (flera kurvor)
+## JavaScript (flera kurvor)  
+
+- JavaScript är ett programmeringsspråk som används för att skapa dynamiska och interaktiva webbsidor.
+- I CalmWave använder vi JavaScript tillsammans med biblioteket Chart.js för att visualisera mätvärden över tid.
+- Med labels anger vi tidpunkter och med datasets bestämmer vi vilka värden och kurvor som visas.
+- Diagrammet gör det lättare att upptäcka förändringar och återkommande mönster.
+
+  
 Varje objekt i `datasets` ritar en egen kurva i samma `<canvas>`.
 
 ```JavaScript
