@@ -109,6 +109,45 @@ En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte p
 
 <br><br>
 
+```
+1. SENSOR
+   MAX30102 mäter elevens puls.
+          ↓
+2. DATA
+   Pulsdata samlas in och skickas till CalmWave.
+          ↓
+3. BEARBETNING
+   Datan organiseras och jämförs över tid.
+          ↓
+4. VISUALISERING
+   Diagram visar förändringar och återkommande mönster.
+          ↓
+5. TOLKNING
+   Läraren kombinerar informationen med observationer
+   och elevens egna upplevelser.
+          ↓
+6. KUNSKAP
+   Man får en bättre förståelse för vilka situationer
+   eleven kan behöva extra stöd i.
+          ↓
+7. STÖDINSATSER
+   Läraren testar anpassningar, exempelvis pauser
+   eller en lugnare arbetsmiljö.
+          ↓
+8. UTVÄRDERING
+   Man följer upp om eleven upplever att stödet hjälper.
+          ↓
+9. ÅTERANVÄNDNING
+   Anonymiserade erfarenheter och kunskaper kan
+   användas för att testa stödinsatser med andra elever.
+          ↓
+10. NY KUNSKAP
+    Resultaten utvärderas och bidrar till att
+    utveckla framtida stödinsatser.
+
+Från steg 10 tillbaka till steg 5 visar det att kunskapen hela tiden kan utvecklas genom nya erfarenheter.
+```
+
 ## Tidsplan – CalmWave
 
 | Datum | Aktivitet | Milstolpe / Leverans |
