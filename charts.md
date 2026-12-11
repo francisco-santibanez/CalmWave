@@ -21,7 +21,7 @@ HTML står för HyperText Markup Language och används för att bygga upp strukt
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CalmWave – Diagram</title>
   <link rel="stylesheet" href="chart.css" />
-  <script src="[https://cdn.jsdelivr.net/npm/chart.js](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <main class="chart-card">
