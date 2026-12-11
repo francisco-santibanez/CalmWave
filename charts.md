@@ -32,10 +32,10 @@ HTML står för HyperText Markup Language och används för att bygga upp strukt
 ```
 Här är några exempel från våran kod som vi använde:
 
-* <nav> används för att skapa navigeringsmenyn där läraren hittar olika funktioner.
-* <button> används för att skapa knappar, till exempel för statistik, puls och meddelanden.
-* <main> innehåller huvudinnehållet på sidan.
-* view-root är en plats där sidans olika vyer kan visas.
+*  <nav> används för att skapa navigeringsmenyn där läraren hittar olika funktioner.
+*  <button> används för att skapa knappar, till exempel för statistik, puls och meddelanden.
+*  <main> innehåller huvudinnehållet på sidan.
+*  view-root är en plats där sidans olika vyer kan visas.
 
 Vi har valt den här strukturen för att göra det enkelt för läraren att navigera och hitta information.
 
