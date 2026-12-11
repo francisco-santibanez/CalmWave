@@ -10,7 +10,8 @@ För nya studenter på samma nivå. Minimal text, fungerande exempel med flera k
 
 ## 1. HTML - Struktur
 
-HTML står för HyperText Markup Language och används för att bygga upp strukturen på en webbsida. Man kan säga att det är själva skelettet till sidan. I CalmWave använder vi HTML för att skapa lärardashboarden och organisera de olika funktionerna
+HTML står för HyperText Markup Language och används för att bygga upp strukturen på en webbsida. Man kan säga att det är själva skelettet till sidan. I CalmWave använder vi HTML för att skapa lärardashboarden och organisera de olika funktionerna.
+
 
 ```html
 <!DOCTYPE html>
