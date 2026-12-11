@@ -57,7 +57,7 @@ canvas {
 ```
 "Här använder vi ```max-width``` för att begränsa bredden, ```margin``` för att placera innehållet i mitten och ```padding``` för att skapa utrymme runt det.
 
-Vi använder också width: 100% för att diagrammet ska kunna anpassa sig efter skärmens bredd.
+Vi använder också ```width: 100%``` för att diagrammet ska kunna anpassa sig efter skärmens bredd.
 
 Det hjälper oss att skapa en tydlig layout som fungerar på olika skärmstorlekar."
 
