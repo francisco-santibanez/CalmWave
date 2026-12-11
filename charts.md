@@ -8,7 +8,9 @@ För nya studenter på samma nivå. Minimal text, fungerande exempel med flera k
 2. **Chart.js (CDN)** – laddar biblioteket i webbläsaren.
 3. **JavaScript** – skapar `new Chart(ctx, config)` med `datasets` för flera kurvor.
 
-## HTML
+## 1. HTML - Struktur
+
+HTML står för HyperText Markup Language och används för att bygga upp strukturen på en webbsida. Man kan säga att det är själva skelettet till sidan. I CalmWave använder vi HTML för att skapa lärardashboarden och organisera de olika funktionerna
 
 ```html
 <!DOCTYPE html>
@@ -28,8 +30,17 @@ För nya studenter på samma nivå. Minimal text, fungerande exempel med flera k
 </body>
 </html>
 ```
+Här är några exempel från våran kod som vi använde:
 
-## CSS
+* <nav> används för att skapa navigeringsmenyn där läraren hittar olika funktioner.
+* <button> används för att skapa knappar, till exempel för statistik, puls och meddelanden.
+* <main> innehåller huvudinnehållet på sidan.
+* view-root är en plats där sidans olika vyer kan visas.
+
+Vi har valt den här strukturen för att göra det enkelt för läraren att navigera och hitta information.
+
+## 2. CSS - Design
+CSS står för Cascading Style Sheets och används för att bestämma hur webbsidan ser ut. I CalmWave använder vi CSS för att skapa en lugn och tydlig design.
 
 ```CSS
 .chart-card {
@@ -43,6 +54,13 @@ canvas {
   height: auto;
 }
 ```
+"Här använder vi ```max-width``` för att begränsa bredden, ```margin``` för att placera innehållet i mitten och ```padding``` för att skapa utrymme runt det.
+
+Vi använder också width: 100% för att diagrammet ska kunna anpassa sig efter skärmens bredd.
+
+Det hjälper oss att skapa en tydlig layout som fungerar på olika skärmstorlekar."
+
+
 ## JavaScript (flera kurvor)  
 
 - JavaScript är ett programmeringsspråk som används för att skapa dynamiska och interaktiva webbsidor.
