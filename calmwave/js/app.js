@@ -1,51 +1,24 @@
-import { evaluatePulse } from "./pulseEvaluator.js";
-import {
-  students,
-  activitySchedule,
-  getNextReading,
-  createSensorPayload,
-} from "./pulseSimulator.js";
-import {
-  createPulseChart,
-  createClassPulseChart,
-} from "./chartConfig.js";
-import { renderKlassOchEleverView } from "./components/KlassOchEleverView.js";
-import { renderStatistikView } from "./components/StatistikView.js";
-import { renderPulsView } from "./components/PulsView.js";
-import { renderNotiserView } from "./components/NotiserView.js";
-import { renderMeddelandeView } from "./components/MeddelandeView.js";
+import { students, activitySchedule, getNextReading, createSensorPayload } from "./pulseSimulator.js";
+import { createContextChart } from "./chartConfig.js";
 
-const viewRoot = document.querySelector("#view-root");
-const teacherNav = document.querySelector(".teacher-nav");
+const dashboardRoot = document.querySelector("#dashboard-root");
+const dashboardContent = document.querySelector("#dashboard-content");
+const studentPicker = document.querySelector("#student-picker");
 const dashboardDate = document.querySelector("#dashboard-date");
 const MEASUREMENT_INTERVAL_MS = 10 * 60 * 1000;
 const SIGNAL_TIMEOUT_MS = 15 * 60 * 1000;
-const SUPPORT_NOTICE =
-  "Förändringar i elevens mätvärden har registrerats. Kontrollera om eleven behöver stöd eller en paus.";
 
 const state = {
-  selectedView: "puls",
-  selectedStudentId: students[0].id,
+  selectedStudentId: "CW-03",
   activeActivityId: activitySchedule[0].id,
-  students,
-  schedule: activitySchedule,
   measurements: [],
-  notifications: [],
-  messages: [],
-  messageTemplates: [
-    "Vill du ta en kort paus tillsammans?",
-    "Ska vi gå igenom nästa steg i lugn takt?",
-    "Vill du prova en lugnare arbetsplats en stund?",
-  ],
+  followedUp: new Set(),
 };
 
 let activeChart = null;
 
 const formatClockTime = (date) =>
-  new Intl.DateTimeFormat("sv-SE", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
+  new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", minute: "2-digit" }).format(date);
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("sv-SE", {
@@ -54,279 +27,249 @@ const formatDate = (date) =>
     month: "long",
   }).format(date);
 
-const getBpm = (student) => student.history.at(-1) ?? student.baseline;
-
-const hasFreshSignal = (student) =>
-  student.hasSignal !== false &&
-  Date.now() - student.lastReadingAt.getTime() <= SIGNAL_TIMEOUT_MS;
-
 const getActiveActivity = () =>
   activitySchedule.find((activity) => activity.id === state.activeActivityId) ??
   activitySchedule[0];
 
 const getActivityAt = (date) => {
   const minutes = date.getHours() * 60 + date.getMinutes();
+  const toMinutes = (time) => {
+    const [hours, mins] = time.split(":").map(Number);
+    return hours * 60 + mins;
+  };
+
   return activitySchedule.find((activity) => {
     const [start, end] = activity.time.split("–");
-    const toMinutes = (time) => {
-      const [hours, mins] = time.split(":").map(Number);
-      return hours * 60 + mins;
-    };
     return minutes >= toMinutes(start) && minutes < toMinutes(end);
   });
 };
 
+const getStudent = () =>
+  students.find((student) => student.id === state.selectedStudentId) ?? students[0];
+
+const getStudentMeasurements = (student) =>
+  state.measurements.filter((measurement) => measurement.studentId === student.id);
+
 const seedMeasurementHistory = () => {
   students.forEach((student) => {
-    const latestTime = student.lastReadingAt.getTime();
     student.history.forEach((bpm, index) => {
-      const stepsFromLatest = student.history.length - index - 1;
-      const measuredAt = new Date(
-        latestTime - stepsFromLatest * MEASUREMENT_INTERVAL_MS
-      );
-      const activity = getActivityAt(measuredAt);
-      if (!activity) return;
-
+      const minutesFromLatest = (student.history.length - index - 1) * 10;
+      const timestamp = new Date(student.lastReadingAt.getTime() - minutesFromLatest * 60_000);
+      const activity = getActivityAt(timestamp) ?? getActiveActivity();
       state.measurements.push({
         studentId: student.id,
         bpm,
-        timestamp: measuredAt,
+        timestamp,
         activityId: activity.id,
       });
     });
   });
 };
 
-const getPassAverages = (student) =>
-  activitySchedule.map((activity) => {
-    const readings = state.measurements
-      .filter(
-        (measurement) =>
-          measurement.studentId === student.id &&
-          measurement.activityId === activity.id &&
-          measurement.timestamp.toDateString() === new Date().toDateString()
-      )
-      .map((measurement) => measurement.bpm);
-    const average = readings.length
-      ? Math.round(readings.reduce((sum, bpm) => sum + bpm, 0) / readings.length)
-      : null;
-    const delta = average === null ? null : average - student.baseline;
+const getSignalAvailable = (student) =>
+  student.hasSignal !== false &&
+  Date.now() - student.lastReadingAt.getTime() <= SIGNAL_TIMEOUT_MS;
 
-    return {
-      ...activity,
-      average,
-      count: readings.length,
-      delta,
-      deltaClass: delta === null ? "" : delta > 0 ? "above" : "near",
-    };
-  });
+const getPatternSummary = (student, measurements, activeActivity) => {
+  const activityReadings = measurements
+    .filter((measurement) => measurement.activityId === activeActivity.id)
+    .slice(-12);
 
-const createViewState = () => {
-  const now = new Date();
-  const viewStudents = students.map((student) => {
-    const bpm = getBpm(student);
-    const evaluation = evaluatePulse(
-      bpm,
-      student.baseline,
-      student.lastActivityOffset ?? 0
-    );
-    return {
-      ...student,
-      bpm,
-      evaluation,
-      signalAvailable: hasFreshSignal(student),
-      lastMeasurementTime: formatClockTime(student.lastReadingAt),
-    };
-  });
-  const selectedStudent =
-    viewStudents.find((student) => student.id === state.selectedStudentId) ??
-    viewStudents[0];
-  const todayMeasurementCount = state.measurements.filter(
-    (measurement) =>
-      measurement.studentId === selectedStudent.id &&
-      measurement.timestamp.toDateString() === now.toDateString()
-  ).length;
-
-  return {
-    ...state,
-    students: viewStudents,
-    selectedStudent,
-    activeActivity: getActiveActivity(),
-    passAverages: getPassAverages(selectedStudent),
-    todayMeasurementCount,
-    notifications: [...state.notifications]
-      .sort((a, b) => b.timestamp - a.timestamp)
-      .map((notice) => ({
-        ...notice,
-        formattedTime: formatClockTime(notice.timestamp),
-      })),
-    messages: [...state.messages]
-      .sort((a, b) => b.timestamp - a.timestamp)
-      .map((message) => ({
-        ...message,
-        formattedTime: formatClockTime(message.timestamp),
-      })),
-  };
-};
-
-const renderers = {
-  klass: renderKlassOchEleverView,
-  statistik: renderStatistikView,
-  puls: renderPulsView,
-  notiser: renderNotiserView,
-  meddelande: renderMeddelandeView,
-};
-
-const syncNavigation = () => {
-  teacherNav.querySelectorAll("[data-view]").forEach((button) => {
-    const isActive = button.dataset.view === state.selectedView;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-};
-
-// Diagraminstanser förstörs innan vyns canvas byts ut.
-const renderCurrentView = () => {
-  if (activeChart) {
-    activeChart.destroy();
-    activeChart = null;
+  if (!activityReadings.length) {
+    return `Pulsen följs tillsammans med ${activeActivity.title.toLowerCase()}. Aktivitet och annat sammanhang kan påverka mätvärdena.`;
   }
 
-  const viewState = createViewState();
-  const renderView = renderers[state.selectedView] ?? renderPulsView;
-  viewRoot.innerHTML = renderView(viewState);
-  syncNavigation();
+  const values = activityReadings.map((measurement) => measurement.bpm);
+  const range = `${Math.min(...values)}–${Math.max(...values)} BPM`;
+  return `Under ${activeActivity.title.toLowerCase()} har mätningarna varierat mellan ${range}. Aktivitet och annat sammanhang kan påverka pulsen.`;
+};
 
-  if (state.selectedView === "puls") {
-    activeChart = createPulseChart(
+const renderStudentOptions = () => {
+  studentPicker.innerHTML = students.map((student) => `
+    <option value="${student.id}" ${student.id === state.selectedStudentId ? "selected" : ""}>
+      ${student.name}
+    </option>
+  `).join("");
+};
+
+const renderDashboard = () => {
+  // Diagrammet förstörs innan canvasen byts ut vid omrendering.
+  activeChart?.destroy();
+  activeChart = null;
+
+  const student = getStudent();
+  const activity = getActiveActivity();
+  const measurements = getStudentMeasurements(student);
+  const latestBpm = student.history.at(-1) ?? student.baseline;
+  const signalAvailable = getSignalAvailable(student);
+  const difference = latestBpm - student.baseline;
+  const latestDifference = `${difference > 0 ? "+" : ""}${difference} BPM`;
+
+  renderStudentOptions();
+  dashboardContent.innerHTML = `
+    <section class="sensor-card card" aria-labelledby="sensor-title">
+      <div class="sensor-heading">
+        <div>
+          <p class="section-kicker">1 · Sensor och mätning</p>
+          <h2 id="sensor-title">Senaste mätning</h2>
+        </div>
+        <span class="signal-status ${signalAvailable ? "is-connected" : "is-missing"}">
+          <i aria-hidden="true"></i>${signalAvailable ? "Signal aktiv" : "Signal saknas"}
+        </span>
+      </div>
+      <div class="sensor-details">
+        <div class="latest-reading">
+          <strong>${latestBpm}</strong><span>BPM</span>
+          <small>Senast mätt kl. ${formatClockTime(student.lastReadingAt)}</small>
+        </div>
+        <div class="metric">
+          <span>Individuell baslinje</span>
+          <strong>${student.baseline} BPM</strong>
+        </div>
+        <div class="metric">
+          <span>Skillnad från baslinje</span>
+          <strong>${latestDifference}</strong>
+        </div>
+        <label class="activity-picker">
+          <span>Pågående aktivitet</span>
+          <select data-action="select-activity" aria-label="Välj aktivitetssammanhang">
+            ${activitySchedule.map((item) => `
+              <option value="${item.id}" ${item.id === activity.id ? "selected" : ""}>
+                ${item.title}
+              </option>
+            `).join("")}
+          </select>
+        </label>
+      </div>
+      ${signalAvailable ? "" : `
+        <p class="signal-note">
+          Ingen ny signal har kommit in. Visat värde är den senaste mätningen kl.
+          ${formatClockTime(student.lastReadingAt)} och ska inte tolkas som aktuell puls.
+        </p>
+      `}
+    </section>
+
+    <section class="chart-card card" aria-labelledby="chart-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">2 · Information och sammanhang</p>
+          <h2 id="chart-title">Puls och dagens aktiviteter</h2>
+          <p>En punkt och en aktivitetsstapel per 10-minutersintervall.</p>
+        </div>
+        <span class="interval-label">Intervall · 10 min</span>
+      </div>
+      <div class="chart-legend" aria-label="Diagramförklaring">
+        <span><i class="legend-pulse" aria-hidden="true"></i>Puls</span>
+        <span><i class="legend-baseline" aria-hidden="true"></i>Baslinje</span>
+        ${activitySchedule.map((item, index) => `
+          <span><i class="legend-activity legend-activity-${index}" aria-hidden="true"></i>${item.title}</span>
+        `).join("")}
+      </div>
+      <div class="chart-wrap">
+        <canvas id="pulse-chart" role="img" aria-label="Puls och aktivitetskontext över 10-minutersintervall"></canvas>
+      </div>
+      <p class="chart-note">Aktivitetsstaplarna visar sammanhang, inte en bedömning av pulsen.</p>
+    </section>
+
+    <section class="knowledge-card card" aria-labelledby="knowledge-title">
+      <div>
+        <p class="section-kicker">3 · Kunskap och uppföljning</p>
+        <h2 id="knowledge-title">Mönster i sammanhang</h2>
+        <p>${getPatternSummary(student, measurements, activity)}</p>
+      </div>
+      <button
+        class="follow-up-button ${state.followedUp.has(student.id) ? "is-marked" : ""}"
+        type="button"
+        data-action="follow-up"
+        aria-pressed="${state.followedUp.has(student.id)}"
+      >
+        ${state.followedUp.has(student.id) ? "Uppföljning markerad" : "Uppmärksammat – erbjöd paus"}
+      </button>
+    </section>
+  `;
+
+  const canvas = dashboardContent.querySelector("#pulse-chart");
+  if (window.Chart) {
+    activeChart = createContextChart(
       window.Chart,
-      viewRoot.querySelector("#pulse-chart"),
-      viewState.selectedStudent.baseline,
-      viewState.selectedStudent.history,
-      viewState.selectedStudent.lastReadingAt
+      canvas,
+      student,
+      measurements,
+      activitySchedule
     );
-  } else if (state.selectedView === "klass") {
-    activeChart = createClassPulseChart(
-      window.Chart,
-      viewRoot.querySelector("#class-pulse-chart"),
-      students,
-      evaluatePulse
-    );
+  } else {
+    canvas.replaceWith(Object.assign(document.createElement("p"), {
+      className: "chart-error",
+      textContent: "Diagrammet kunde inte laddas. Kontrollera anslutningen och försök igen.",
+    }));
   }
 };
 
-const selectStudent = (studentId, openPulseView = false) => {
-  if (!students.some((student) => student.id === studentId)) return;
-  state.selectedStudentId = studentId;
-  if (openPulseView) state.selectedView = "puls";
-  renderCurrentView();
+const handleDashboardChange = (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLSelectElement)) return;
+
+  if (target.dataset.action === "select-student") {
+    if (!students.some((student) => student.id === target.value)) return;
+    state.selectedStudentId = target.value;
+    renderDashboard();
+  } else if (target.dataset.action === "select-activity") {
+    if (!activitySchedule.some((activity) => activity.id === target.value)) return;
+    state.activeActivityId = target.value;
+    renderDashboard();
+  }
 };
 
-const addMeasurement = (student, bpm, payload) => {
+const handleDashboardClick = (event) => {
+  const target = event.target;
+  const button = target instanceof Element ? target.closest('[data-action="follow-up"]') : null;
+  if (!button) return;
+
+  if (state.followedUp.has(state.selectedStudentId)) {
+    state.followedUp.delete(state.selectedStudentId);
+  } else {
+    state.followedUp.add(state.selectedStudentId);
+  }
+  renderDashboard();
+};
+
+const recordMeasurement = (student) => {
+  const activity = getActiveActivity();
+  const bpm = getNextReading(student, activity);
+  const payload = createSensorPayload(student, bpm, activity);
   const timestamp = new Date(payload.timestamp);
+  student.lastReadingAt = timestamp;
   state.measurements.push({
     studentId: student.id,
-    bpm,
+    bpm: payload.heartRate.bpm,
     timestamp,
-    activityId: state.activeActivityId,
+    activityId: payload.activity.id,
   });
   state.measurements = state.measurements.filter(
-    (measurement) =>
-      Date.now() - measurement.timestamp.getTime() <= 7 * 24 * 60 * 60 * 1000
+    (measurement) => Date.now() - measurement.timestamp.getTime() <= 7 * 24 * 60 * 60 * 1000
   );
-
-  const evaluation = evaluatePulse(
-    bpm,
-    student.baseline,
-    student.lastActivityOffset ?? 0
-  );
-  if (evaluation.supportNeeded) {
-    state.notifications.push({
-      id: `${student.id}-${timestamp.getTime()}`,
-      studentId: student.id,
-      studentName: student.name,
-      bpm,
-      baseline: student.baseline,
-      timestamp,
-      message: SUPPORT_NOTICE,
-      followedUp: false,
-    });
-  }
-};
-
-const handleViewAction = (event) => {
-  const target = event.target;
-  const actionElement = target instanceof Element
-    ? target.closest("[data-action]")
-    : null;
-  if (!actionElement) return;
-
-  if (actionElement.dataset.action === "select-student") {
-    if (
-      (actionElement.tagName === "SELECT" && event.type !== "change") ||
-      (actionElement.tagName === "BUTTON" && event.type !== "click")
-    ) return;
-    const studentId = actionElement.dataset.studentId ?? actionElement.value;
-    if (studentId) {
-      selectStudent(
-        studentId,
-        actionElement.tagName === "BUTTON"
-      );
-    }
-  } else if (actionElement.dataset.action === "select-activity") {
-    if (!activitySchedule.some((item) => item.id === actionElement.dataset.activityId)) return;
-    state.activeActivityId = actionElement.dataset.activityId;
-    renderCurrentView();
-  } else if (actionElement.dataset.action === "follow-up") {
-    const notice = state.notifications.find(
-      (item) => item.id === actionElement.dataset.noticeId
-    );
-    if (!notice) return;
-    notice.followedUp = true;
-    renderCurrentView();
-  } else if (actionElement.dataset.action === "log-message") {
-    const template = state.messageTemplates[Number(actionElement.dataset.templateIndex)];
-    if (!template) return;
-    state.messages.push({
-      studentId: state.selectedStudentId,
-      text: template,
-      timestamp: new Date(),
-    });
-    renderCurrentView();
-  }
 };
 
 const initialize = () => {
   dashboardDate.textContent = formatDate(new Date());
   seedMeasurementHistory();
-  renderCurrentView();
+  renderDashboard();
 
-  teacherNav.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-view]");
-    if (!button || !renderers[button.dataset.view]) return;
-    state.selectedView = button.dataset.view;
-    renderCurrentView();
-  });
-
-  viewRoot.addEventListener("click", handleViewAction);
-  viewRoot.addEventListener("change", handleViewAction);
+  dashboardRoot.addEventListener("change", handleDashboardChange);
+  dashboardRoot.addEventListener("click", handleDashboardClick);
 
   window.setInterval(() => {
-    students.forEach((student) => {
-      const bpm = getNextReading(student, getActiveActivity());
-      const payload = createSensorPayload(student, bpm, getActiveActivity());
-      addMeasurement(student, bpm, payload);
-    });
-    renderCurrentView();
+    students.forEach(recordMeasurement);
+    renderDashboard();
   }, MEASUREMENT_INTERVAL_MS);
 
-  let signalSnapshot = students.map(hasFreshSignal).join(",");
+  let signalSnapshot = students.map(getSignalAvailable).join(",");
   window.setInterval(() => {
-    const nextSnapshot = students.map(hasFreshSignal).join(",");
+    const nextSnapshot = students.map(getSignalAvailable).join(",");
     if (nextSnapshot === signalSnapshot) return;
     signalSnapshot = nextSnapshot;
-    renderCurrentView();
-  }, 30000);
+    renderDashboard();
+  }, 30_000);
 };
 
 initialize();

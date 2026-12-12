@@ -17,225 +17,155 @@ const withAlpha = (hex, alpha) => {
   return `rgba(${channels.join(", ")}, ${alpha})`;
 };
 
-const getPulseColor = (value, reference, colors) => {
-  if (value - reference >= reference * 0.12) return colors.deepPine;
-  return colors.freshMint;
-};
-
 const formatClockTime = (date) =>
-  new Intl.DateTimeFormat("sv-SE", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
+  new Intl.DateTimeFormat("sv-SE", { hour: "2-digit", minute: "2-digit" }).format(date);
 
-const getTimeLabels = (history, latestReadingAt) => {
-  const latestTime = latestReadingAt.getTime();
-  return history.map((_, index) => {
-    const minutesBeforeLatest = (history.length - 1 - index) * 10;
-    const measuredAt = new Date(latestTime - minutesBeforeLatest * 60 * 1000);
-    return formatClockTime(measuredAt);
-  });
-};
+const getTimeline = (student) => student.history.map((bpm, index) => {
+  const minutesBack = (student.history.length - index - 1) * 10;
+  const timestamp = new Date(student.lastReadingAt.getTime() - minutesBack * 60_000);
+  return { bpm, timestamp, label: formatClockTime(timestamp) };
+});
 
-export const createPulseChart = (Chart, canvas, baseline, history, latestReadingAt) => {
+export const createContextChart = (Chart, canvas, student, measurements, activities) => {
   const context = canvas.getContext("2d");
+  if (!context) throw new Error("Diagrammets canvas kunde inte initieras.");
+
   const colors = getThemeColors();
-
-  const gradient = context.createLinearGradient(0, 0, 0, 260);
-  gradient.addColorStop(0, withAlpha(colors.freshMint, 0.28));
-  gradient.addColorStop(1, withAlpha(colors.freshMint, 0));
-
-  return new Chart(context, {
-    type: "line",
-    data: {
-      labels: getTimeLabels(history, latestReadingAt),
-      datasets: [
-        {
-          label: "Puls",
-          data: history,
-          borderColor: colors.deepPine,
-          backgroundColor: gradient,
-          borderWidth: 2,
-          pointRadius: history.map((_, index) => index === history.length - 1 ? 5 : 0),
-          pointHoverRadius: 5,
-          pointBackgroundColor: history.map((value) => getPulseColor(value, baseline, colors)),
-          pointBorderColor: colors.paper,
-          pointBorderWidth: 2,
-          fill: true,
-          tension: 0.38,
-        },
-        {
-          label: "Baslinje",
-          data: history.map(() => baseline),
-          borderColor: colors.softSage,
-          borderWidth: 1.5,
-          borderDash: [6, 6],
-          pointRadius: 0,
-          fill: false,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        intersect: false,
-        mode: "index",
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: colors.clinicNight,
-          titleFont: { size: 11 },
-          bodyFont: { size: 11 },
-          padding: 10,
-          displayColors: false,
-          callbacks: {
-            label: (item) => `${item.raw} BPM`,
-          },
-        },
-      },
-      scales: {
-        x: {
-          border: { display: false },
-          grid: { display: false },
-          ticks: {
-            color: colors.deepPine,
-            font: { size: 9 },
-            maxTicksLimit: 6,
-          },
-        },
-        y: {
-          min: 40,
-          suggestedMax: 120,
-          border: { display: false },
-          grid: {
-            color: withAlpha(colors.softSage, 0.65),
-            drawTicks: false,
-          },
-          ticks: {
-            stepSize: 20,
-            padding: 8,
-            color: colors.deepPine,
-            font: { size: 9 },
-          },
-        },
-      },
-    },
+  const timeline = getTimeline(student);
+  const activityColors = [
+    withAlpha(colors.softSage, 0.62),
+    withAlpha(colors.freshMint, 0.43),
+    withAlpha(colors.deepPine, 0.28),
+    withAlpha(colors.softSage, 0.88),
+    withAlpha(colors.freshMint, 0.72),
+    withAlpha(colors.deepPine, 0.18),
+  ];
+  const measurementByTime = new Map(
+    measurements.map((measurement) => [measurement.timestamp.getTime(), measurement])
+  );
+  // Varje stapel kopplas till samma tidsstämpel som pulsens 10-minuterspunkt.
+  const activityIds = timeline.map(({ timestamp }) => {
+    const measurement = measurementByTime.get(timestamp.getTime());
+    return measurement?.activityId ?? null;
   });
-};
 
-export const updatePulseChart = (chart, student) => {
-  const colors = getThemeColors();
-  const values = student.history;
-  const contextualBaseline =
-    student.baseline + (student.lastActivityOffset ?? 0);
-  chart.data.labels = getTimeLabels(values, student.lastReadingAt);
-  chart.data.datasets[0].data = values;
-  chart.data.datasets[0].pointRadius = values.map((_, index) =>
-    index === values.length - 1 ? 5 : 0
+  const datasets = activities.map((activity, index) => ({
+    type: "bar",
+    label: activity.title,
+    data: activityIds.map((activityId) => activityId === activity.id ? 1 : 0),
+    yAxisID: "schedule",
+    stack: "schedule",
+    backgroundColor: activityColors[index % activityColors.length],
+    borderWidth: 0,
+    barPercentage: 0.82,
+    categoryPercentage: 0.9,
+    order: 2,
+  }));
+
+  datasets.push(
+    {
+      type: "line",
+      label: "Puls",
+      data: timeline.map((point) => point.bpm),
+      yAxisID: "pulse",
+      borderColor: colors.clinicNight,
+      backgroundColor: colors.freshMint,
+      borderWidth: 2.5,
+      pointRadius: timeline.map((_, index) => index === timeline.length - 1 ? 4 : 1.5),
+      pointHoverRadius: 5,
+      pointBackgroundColor: colors.freshMint,
+      pointBorderColor: colors.clinicNight,
+      pointBorderWidth: 1,
+      tension: 0.32,
+      order: 1,
+    },
+    {
+      type: "line",
+      label: "Baslinje",
+      data: timeline.map(() => student.baseline),
+      yAxisID: "pulse",
+      borderColor: colors.deepPine,
+      borderWidth: 1.5,
+      borderDash: [6, 5],
+      pointRadius: 0,
+      pointHoverRadius: 0,
+      fill: false,
+      order: 0,
+    }
   );
-  chart.data.datasets[0].pointBackgroundColor = values.map((value, index) =>
-    getPulseColor(
-      value,
-      index === values.length - 1 ? contextualBaseline : student.baseline,
-      colors
-    )
-  );
-  chart.data.datasets[1].data = values.map(() => student.baseline);
-  chart.update("none");
-};
-
-export const createClassPulseChart = (Chart, canvas, students, evaluatePulse) => {
-  const context = canvas.getContext("2d");
-  const colors = getThemeColors();
-  const hasFreshSignal = (student) =>
-    student.hasSignal !== false &&
-    Date.now() - student.lastReadingAt.getTime() <= 15 * 60 * 1000;
-
-  const getBarColor = (student) => {
-    if (!hasFreshSignal(student)) return colors.softSage;
-    const evaluation = evaluatePulse(
-      student.history.at(-1) ?? student.baseline,
-      student.baseline,
-      student.lastActivityOffset ?? 0
-    );
-    if (evaluation.level === "high") return colors.deepPine;
-    if (evaluation.level === "elevated") return colors.softSage;
-    return colors.freshMint;
-  };
 
   return new Chart(context, {
     type: "bar",
     data: {
-      labels: students.map((student) => student.name),
-      datasets: [{
-        label: "Nuvarande puls",
-        data: students.map((student) => student.history.at(-1) ?? student.baseline),
-        backgroundColor: students.map(getBarColor),
-        borderRadius: 7,
-        borderSkipped: false,
-        maxBarThickness: 52,
-      }],
+      labels: timeline.map((point) => point.label),
+      datasets,
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      interaction: { intersect: false, mode: "index" },
       plugins: {
         legend: { display: false },
         tooltip: {
           backgroundColor: colors.clinicNight,
-          padding: 10,
-          displayColors: false,
+          titleFont: { size: 12, weight: "600" },
+          bodyFont: { size: 11 },
+          padding: 11,
           callbacks: {
-            label: (item) => `${item.raw} BPM`,
+            title: (items) => items[0]?.label ?? "",
+            label: (item) => {
+              if (item.dataset.type === "bar") {
+                return item.raw ? `Aktivitet: ${item.dataset.label}` : null;
+              }
+              if (item.dataset.label === "Puls") return `Puls: ${item.raw} BPM`;
+              return `Baslinje: ${item.raw} BPM`;
+            },
           },
         },
       },
       scales: {
         x: {
+          stacked: true,
           border: { display: false },
           grid: { display: false },
-          ticks: { color: colors.deepPine, font: { size: 10, weight: "700" } },
+          ticks: {
+            color: colors.deepPine,
+            font: { size: 10 },
+            maxTicksLimit: 8,
+            maxRotation: 0,
+          },
         },
-        y: {
+        pulse: {
+          type: "linear",
+          position: "left",
           min: 40,
           suggestedMax: 120,
           border: { display: false },
-          grid: { color: withAlpha(colors.softSage, 0.65), drawTicks: false },
+          grid: { color: withAlpha(colors.softSage, 0.7), drawTicks: false },
           ticks: {
             stepSize: 20,
-            padding: 8,
+            padding: 9,
             color: colors.deepPine,
-            font: { size: 9 },
+            font: { size: 10 },
+            callback: (value) => `${value}`,
           },
+          title: {
+            display: true,
+            text: "Puls · BPM",
+            color: colors.deepPine,
+            font: { size: 10, weight: "600" },
+          },
+        },
+        schedule: {
+          type: "linear",
+          position: "right",
+          min: 0,
+          max: 4,
+          stacked: true,
+          display: false,
+          grid: { drawOnChartArea: false },
         },
       },
     },
   });
-};
-
-export const updateClassPulseChart = (chart, students, evaluatePulse) => {
-  const colors = getThemeColors();
-  chart.data.datasets[0].data = students.map((student) => {
-    const fresh =
-      student.hasSignal !== false &&
-      Date.now() - student.lastReadingAt.getTime() <= 15 * 60 * 1000;
-    return fresh ? (student.history.at(-1) ?? student.baseline) : null;
-  });
-  chart.data.datasets[0].backgroundColor = students.map((student) => {
-    const fresh =
-      student.hasSignal !== false &&
-      Date.now() - student.lastReadingAt.getTime() <= 15 * 60 * 1000;
-    if (!fresh) return colors.softSage;
-    const evaluation = evaluatePulse(
-      student.history.at(-1) ?? student.baseline,
-      student.baseline,
-      student.lastActivityOffset ?? 0
-    );
-    if (evaluation.level === "high") return colors.deepPine;
-    if (evaluation.level === "elevated") return colors.softSage;
-    return colors.freshMint;
-  });
-  chart.update("none");
 };
