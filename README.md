@@ -163,6 +163,8 @@ En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte p
 Från steg 10 tillbaka till steg 5 visar det att kunskapen hela tiden kan utvecklas genom nya erfarenheter.
 ```
 
+
+
 ## Tidsplan – CalmWave
 
 | Datum | Aktivitet | Milstolpe / Leverans |
