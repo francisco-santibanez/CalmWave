@@ -1,31 +1,30 @@
-
 # ❤️ CalmWave | Projektbeskrivning
-
 
 ## Syfte
 
-CalmWave är ett digitalt stödsystem som ska hjälpa lärare och vårdnadshavare att uppmärksamma ungdomar med ADHD som kan behöva extra stöd under skoldagen. 
-Genom att visa förändringar i elevens kroppsliga reaktioner ska systemet göra det lättare att förstå när eleven eventuellt behöver en paus, anpassning eller extra stöd.
+CalmWave är ett digitalt stödsystem som ska hjälpa lärare att uppmärksamma elever med ADHD som kan behöva extra stöd under skoldagen. Genom att visa förändringar i elevens kroppsliga reaktioner ska systemet göra det lättare att förstå när eleven eventuellt behöver en paus, anpassning eller extra stöd.
 
-CalmWave ska fungera som ett hjälpmedel och inte som ett verktyg för att diagnostisera eller bedöma eleven. 
+CalmWave ska fungera som ett hjälpmedel och inte som ett verktyg för att diagnostisera eller bedöma eleven.
 
 ## Analys av användare och kontext
 
-CalmWave riktar sig främst till ungdomar med ADHD. Systemets användare är lärare och vårdnadshavare som behöver kunna följa och förstå information om elevens kroppsliga reaktioner.
+CalmWave riktar sig främst till ungdomar med ADHD. Systemets användare är lärare och elever.
 
-Elever med AHDH kan ha olika behov och reagera olika på exempelvis ljud, sociala situationer och skoluppgifter. Därför behöver CalmWave anpassas efter varje elev.
+Elever med ADHD kan ha olika behov och reagera olika på exempelvis ljud, sociala situationer och skoluppgifter. Därför behöver CalmWave anpassas efter varje elev.
 
-Systemet ska kunna användas för att ge lärare och vårdnadshavare bättre förståelse för elevens behov och hjälpa dem att ge stöd vid rätt tillfälle.
-<br><br>
+Systemet ska hjälpa läraren att uppmärksamma elevens behov och ge eleven möjlighet att själv kommunicera när hen behöver stöd.
 
 ## Pulssensor MAX30102
-Den sensor som vi har valt att använda heter MAX30102. Det är en optisk sensor som kan mäta hjärtfrekvens genom att använda rött och infrarött ljus. Ljuset skickas genom huden och sensorn analyserar hur ljuset absorberas av blodflödet. 
 
-### Vi valde den här sensorn av flera anledningar. 
-1. För det första har den en låg kostnad, vilket gör den lämplig för ett studentprojekt. 
-2. För det andra är den enkel att integrera med vår hårdvara, en NodeMCU 1.0 (ESP-8266 Module), via I2C-kommunikation.
+Den sensor som vi har valt att använda heter MAX30102. Det är en optisk sensor som kan mäta hjärtfrekvens genom att använda rött och infrarött ljus. Ljuset skickas genom huden och sensorn analyserar hur ljuset absorberas av blodflödet.
 
-- Den data som samlas in av sensorn skickas vidare genom systemet enligt följande flöde:
+### Varför vi valde sensorn
+
+1. Den har en låg kostnad, vilket gör den lämplig för ett studentprojekt.
+2. Den är enkel att integrera med vår hårdvara, NodeMCU 1.0 (ESP-8266 Module), via I2C-kommunikation.
+
+### Dataflöde
+
 MAX30102 → NodeMCU → HTTP eller MQTT → JavaScript-dashboard
 
 ### Komplement till anhörig
@@ -58,56 +57,72 @@ Systemet är tänkt ska ge ett underlag för samtal och stöd. Det kan inte avg�
 
 ## Visualisering
 
-Ur ett **informationsdesignperspektiv** handlar visualiseringen i CalmWave om att omvandla rå sensordata till begriplig, kontextanpassad information med tydlig hierarki och låg kognitiv belastning. Systemet utgår från **en sensor** som fångar upp kroppens mätvärden (såsom puls) och fördelar samma data i **tre rollanpassade vyer**:
+Ur ett informationsdesignperspektiv handlar visualiseringen i CalmWave om att omvandla rå sensordata till begriplig och kontextanpassad information med tydlig hierarki och låg kognitiv belastning.
 
-* **Lärare (laptop/iPad):** Dashboard med pulsgraf över tid, dagsöversikt, tydliga färgmarkeringar vid avvikelser från elevens normalnivå samt notiser för uppföljning – t.ex.: *"Förändringar i elevens mätvärden har registrerat. Kontrollera om eleven behöver stöd eller en paus"*.
-* **Skolelev:** Avskalad och lugn vy utan komplexa grafer eller stressande varningsmarkeringar, där behov av återhämtning möts med en enkel aktivitet som hjälper hjärnan att koppla av – såsom ett pussel eller ett flash-card.
-* **Vårdnadshavare (mobil):** Mobilvy med grafer, diagram och dagöversikt över skoldagen, klickbara avvikelser och förklarande information som skapar sammanhang.
+Systemet utgår från en sensor som mäter elevens puls och presenterar samma grunddata i två rollanpassade gränssnitt.
+
+### Lärare (laptop/iPad)
+
+- Dashboard med pulsgraf över tid.
+- Dagsöversikt över elevens mätvärden.
+- Tydliga markeringar vid förändringar från elevens vanliga nivåer.
+- Notiser som uppmärksammar förändringar som kan behöva följas upp.
+- Möjlighet att kommunicera med eleven via chatt.
+- Översikt över elever som kan behöva extra uppmärksamhet.
+
+### Elev (mobil)
+
+- En lugn och avskalad vy.
+- Möjlighet att se sitt eget diagram.
+- Diagrammet kopplas till elevens skolschema.
+- Enkla aktiviteter som pussel och flashcards.
+- Chattfunktion för att kontakta läraren.
+- Möjlighet att själv uppmärksamma och kommunicera sina behov.
 
 <br><br>
-## Från sensor till kunskap  
-CalmWave ska hjälpa lärare och vårdnadshavare att få en bättre förståelse för när och i vilka situationer en elev kan behöva stöd under skoldagen. Kunskapen skapas genom att sensordata bearbetas och visualiseras, för att sedan tolkas tillsammmans med lärarens observationer och elevens egna upplevelser.
+## Från sensor till kunskap
 
-Målet är även att använda tidigare insamlad data för att upptäcka återkommande mönster och kunna förutse när under skoldagen en elev kan behöva extra stöd.  
-Erfarenheterna ska även kunna bidra till en gemensam kunskapsgrund som kan användas för att stödja andra elever.  
+CalmWave ska hjälpa läraren och eleven att få en bättre förståelse för när och i vilka situationer eleven kan behöva stöd under skoldagen.
+
+Kunskapen skapas genom att sensordata bearbetas och visualiseras för att sedan tolkas tillsammans med lärarens observationer och elevens egna upplevelser.
+
+Målet är även att använda tidigare insamlad data för att upptäcka återkommande mönster och undersöka när under skoldagen eleven eventuellt kan behöva extra stöd.
 <br>
 
-**Hur data blir till kunskap**  
-- **Sensor & data:** Pulssensorn MAX30102 samlar in mätvärden som används för att beräkna elevens puls. Dessa värden är grunden för systemets information, men berättar inte i sig hur eleven mår.
-- **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer. Genom grafer, markeringar och översikter blir det lättare att upptäcka förändringar och återkommande mönster.
-- **Tolkning & sammanhang:** Läraren följer upp förändringarna genom egna observationer och samtal med eleven. Informationen kan då kopplas till exempel en skoluppgift, ljudmiljön eller en social situation.
-- **Kunskap om elevens behov:** När informationen sätts i sitt sammanhang kan den bidra till förståelse för vilka situationer eleven upplever som påfrestande och när en paus, anpassning eller extra stöd kan behövas.
-- **Förutse möjliga tödbehov:** Genom att analysera elevens data över flera skoldagar vill vi kunna identifiera tidpunkter och situationer då pulsen brukar öka. Tillsammans med tidigare observationer om elevens upplevelser kan dessa mönster ge en indikation på när extra stöd kan behöva planeras i förväg.
-- **Uppföljning:** Genom att följa upp hur eleven upplever olika stödinsatser kan lärare och elev få bättre förståelse för vad som hjälper i olika situationer.
-<br>
+### Hur data blir till kunskap
 
-**Återanvändning av kunskapen**  
-Kunskapen ska även kunna tas till vara för att stödja andra elever. Genom att sammanställa erfarenheter från flera situationer och elever kan skolan bygga upp en gemensam kunskapsgrund om behov och möjliga stödinsatser. 
+- **Sensor och data:** Pulssensorn MAX30102 samlar in mätvärden som används för att beräkna elevens puls.
+- **Information:** Appen visar pulsen över tid och jämför den med elevens vanliga nivåer.
+- **Tolkning och sammanhang:** Läraren kombinerar informationen med egna observationer och samtal med eleven.
+- **Kunskap om elevens behov:** Informationen kan bidra till förståelse för vilka situationer eleven kan behöva stöd i.
+- **Förutse möjliga stödbehov:** Tidigare data kan användas för att identifiera återkommande mönster och möjliga tidpunkter för stöd.
+- **Uppföljning:** Läraren och eleven följer upp om de valda stödinsatserna fungerar.
 
-*Denna kunskapsgrund kan innehålla:*
-- Återkommande situationer som olika elever beskriver som påfrestande.
-- Tidpunkter och aktivitet då förändringar i puls brukar förekomma.
-- Möster i sensordata som kan vara värdefulla att kolla upp.
+### Återanvändning av kunskap
+
+Erfarenheter från CalmWave kan sammanställas anonymiserat för att bidra till en gemensam kunskapsgrund om möjliga stödinsatser.
+
+Denna kunskapsgrund kan innehålla:
+
+- Återkommande situationer som elever beskriver som påfrestande.
+- Tidpunkter och aktiviteter då förändringar i puls förekommer.
+- Mönster i sensordata som kan vara värdefulla att undersöka.
 - Anpassningar och stödinsatser som elever har upplevt som hjälpsamma.
-- Erfarenheter av hur stöd kan planeras och erbjudas i förväg.
 
-Tidigare erfarenheter kan på så sätt ge lärare en grund för att föreslå stöd för andra elever i liknande situationer. Lärdomarna behöver sammanställas så att enskilda elever inte kan identifieras och alltid anpassas efter den nya elevens behov och egna upplevelser.  
-<br>
+Erfarenheterna ska sammanställas så att enskilda elever inte kan identifieras. Stödinsatser ska alltid anpassas efter den enskilda elevens behov och upplevelser.
 
-**Vad kunskapen innebär för CalmWave**  
-Kunskapen i CalmWave är en växande förståelse för elevers behov och hur stöd kan utformas.
+### Vad kunskapen innebär för CalmWave
 
-*Sytemet ska bidra till att:*
+Systemet ska bidra till att:
+
 - Uppmärksamma situationer som kan behöva följas upp.
-- Förtydliga tidpunkter under skoldagen som en elevs puls brukar gå upp.
-- Ge underlag för att förutse möjliga stödbehov och planera stöd i förväg.
-- Ge ett bättre underlag för samtal med elever.
+- Förtydliga tidpunkter under skoldagen då elevens puls brukar förändras.
+- Ge underlag för att planera möjliga stödinsatser.
+- Skapa bättre förutsättningar för samtal mellan lärare och elev.
 - Stödja individuella anpassningar under skoldagen.
-- Ta vara på vad erfarenheter som kan hjälpa andra elever.
+- Öka elevens delaktighet i sitt eget stöd.
 
-En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte på egen hand avgöra hur en elev mår, ställa en diagnos eller bestämma vilka åtgärder som behövs. Förutsägelser utifrån tidigare data ska ses som indikationer att följa upp, eftersom ett återkommande pulsmönster inte säkert innebär att eleven behöver stöd vid nästa tillfälle. Samma pulsmönter kan också betyda olika saker för olika elever.  
-
-<br><br>
+En förändring i puls kan ha många olika orsaker. CalmWave kan därför inte på egen hand avgöra hur en elev mår, ställa en diagnos eller bestämma vilka åtgärder som behövs. Förutsägelser utifrån tidigare data ska ses som indikationer som behöver följas upp.
 
 ```
 1. SENSOR
