@@ -1,14 +1,17 @@
 /*
   MAX30102/30105 -> ESP8266 -> WiFi -> MQTT (Mosquitto) -> Node-RED
-  Based on SparkFun "Heart beat plotting!" example:
-  https://github.com/sparkfun/MAX30105_Breakout
+  Based on SparkFun MAX3010x examples:
+    - Heart beat plotting
+    - Example5_HeartRate (BPM calculation)
+  https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library
 
   What this sketch does:
     - Reads IR/Red values from MAX30102 (SparkFun MAX3010x library)
+    - Calculates BPM (beats per minute) from the IR signal
     - Connects NodeMCU ESP8266 to Wi-Fi
     - Publishes a JSON payload to an MQTT topic once per second
 
-  BEFORE UPLOADING: set WIFI_SSID, WIFI_PASS, and MQTT_HOST (your Mac's LAN IP).
+  BEFORE UPLOADING: set WIFI_SSID, WIFI_PASS, and MQTT_HOST.
 
   Libraries needed (Arduino IDE -> Sketch -> Include Library -> Manage Libraries):
     - "PubSubClient" by Nick O'Leary
@@ -28,16 +31,34 @@ const char* WIFI_SSID = "MDU_guest";      // must be 2.4 GHz
 const char* WIFI_PASS = "Peach202612";
 
 // ====== 2) MQTT / MOSQUITTO SETTINGS (CHANGE THESE) ======
-const char* MQTT_HOST = "test.mosquitto.org";  // <-- YOUR Mac's local IP (NOT "localhost")
+// Option A (public broker, easy for testing): "test.mosquitto.org"
+// Option B (local Mac broker): your Mac's LAN IP, e.g. "192.168.1.23" (NOT "localhost")
+const char* MQTT_HOST = "test.mosquitto.org";
 const uint16_t MQTT_PORT = 1883;
-const char* MQTT_TOPIC = "topic/hello";
-const char* MQTT_CLIENT_ID = "esp8266-max30102";
+const char* MQTT_TOPIC = "mdu/calmwave/sensor/elev"; // topic you subscribe to
+const char* MQTT_CLIENT_ID = "esp8266-max30102-grupp03"; // make unique per device
 
 WiFiClient espClient;
 PubSubClient mqtt(espClient);
 
 unsigned long lastPublish = 0;
 const unsigned long PUBLISH_MS = 1000; // 3) publish interval (1 second)
+
+// ====== BPM (heart rate) variables ======
+const byte RATE_SIZE = 8; // average over last 8 readings (smoother)
+byte rates[RATE_SIZE];
+byte rateSpot = 0;
+byte ratesCount = 0; // how many valid readings we have so far
+long lastBeat = 0; // time of last beat (ms)
+float beatsPerMinute = 0;
+int beatAvg = 0;
+
+// ====== Calibration ======
+// Watch Serial Monitor: note IR value with NO finger and WITH finger.
+// Set threshold between those two values. Typical: no finger < 5000-20000, finger > 50000+.
+const long FINGER_THRESHOLD = 20000; // lower if finger not detected, raise if noisy
+unsigned long fingerLastSeen = 0;    // avoid resetting BPM on a single bad reading
+const unsigned long FINGER_HOLD_MS = 1500;
 
 void connectWiFi() {
   Serial.print("Connecting to WiFi: ");
@@ -131,29 +152,63 @@ void loop()
   long irValue = particleSensor.getIR();
   long redValue = particleSensor.getRed();
 
-  Serial.println(irValue); // Send raw data to plotter
+  // ====== BPM calculation (from SparkFun Example5_HeartRate) ======
+  if (checkForBeat(irValue) == true) {
+    long delta = millis() - lastBeat;
+    lastBeat = millis();
 
-  // ====== 3) Publish JSON to sensor/max30102 on an interval ======
+    if (delta > 0) {
+      beatsPerMinute = 60 / (delta / 1000.0);
+
+      if (beatsPerMinute < 255 && beatsPerMinute > 20) {
+        rates[rateSpot++] = (byte)beatsPerMinute;
+        rateSpot %= RATE_SIZE;
+
+        beatAvg = 0;
+        for (byte x = 0; x < RATE_SIZE; x++) {
+          beatAvg += rates[x];
+        }
+        beatAvg /= RATE_SIZE;
+      }
+    }
+  }
+
+  // Simple finger-detection heuristic (tune this threshold for your setup)
+  bool finger = irValue > 50000;
+  if (!finger) {
+    // No finger: reset BPM so we don't keep sending stale values
+    beatsPerMinute = 0;
+    beatAvg = 0;
+  }
+
+  // Print for Serial Monitor / Plotter
+  Serial.print("IR=");
+  Serial.print(irValue);
+  Serial.print(" BPM=");
+  Serial.print(beatsPerMinute);
+  Serial.print(" AvgBPM=");
+  Serial.print(beatAvg);
+  Serial.print(" finger=");
+  Serial.println(finger ? "true" : "false");
+
+  // ====== 3) Publish JSON to MQTT topic on an interval ======
   unsigned long now = millis();
   if (now - lastPublish >= PUBLISH_MS) {
     lastPublish = now;
 
-    // Simple finger-detection heuristic (tune this threshold for your setup)
-    bool finger = irValue > 50000;
-
-    // NOTE: bpm/spo2 are 0 here because this plotting example does not calculate them.
-    // To get real BPM/SpO2, base your code on the SparkFun SpO2/HeartRate example and
-    // copy this Wi-Fi + MQTT block into it, filling bpm/spo2 with the calculated values.
     char payload[160];
     snprintf(payload, sizeof(payload),
-             "{\"bpm\":0,\"spo2\":0,\"ir\":%ld,\"red\":%ld,\"finger\":%s}",
-             irValue, redValue, finger ? "true" : "false");
-    Serial.println(irValue);
-
+             "{\"bpm\":%.1f,\"avgBpm\":%d,\"spo2\":0,\"ir\":%ld,\"red\":%ld,\"finger\":%s}",
+             beatsPerMinute, beatAvg, irValue, redValue, finger ? "true" : "false");
 
     bool ok = mqtt.publish(MQTT_TOPIC, payload);
     if (!ok) {
       Serial.println("MQTT publish failed");
+    } else {
+      Serial.print("Published to ");
+      Serial.print(MQTT_TOPIC);
+      Serial.print(": ");
+      Serial.println(payload);
     }
   }
 }

@@ -7,12 +7,18 @@ const studentPicker = document.querySelector("#student-picker");
 const dashboardDate = document.querySelector("#dashboard-date");
 const MEASUREMENT_INTERVAL_MS = 10 * 60 * 1000;
 const SIGNAL_TIMEOUT_MS = 15 * 60 * 1000;
+const MQTT_TOPIC = "mdu/calmwave/sensor/elev";
+const MQTT_URL = "wss://test.mosquitto.org:8081/mqtt";
+const SENSOR_STUDENT_ID = "CW-04";
+const MAX_LIVE_READINGS = 20;
+const myData = [];
 
 const state = {
-  selectedStudentId: "CW-03",
+  selectedStudentId: SENSOR_STUDENT_ID,
   activeActivityId: activitySchedule[0].id,
   measurements: [],
   followedUp: new Set(),
+  mqttStatus: "Ansluter till sensorn…",
 };
 
 let activeChart = null;
@@ -52,6 +58,8 @@ const getStudentMeasurements = (student) =>
 
 const seedMeasurementHistory = () => {
   students.forEach((student) => {
+    if (student.id === SENSOR_STUDENT_ID) return;
+
     student.history.forEach((bpm, index) => {
       const minutesFromLatest = (student.history.length - index - 1) * 10;
       const timestamp = new Date(student.lastReadingAt.getTime() - minutesFromLatest * 60_000);
@@ -66,9 +74,18 @@ const seedMeasurementHistory = () => {
   });
 };
 
-const getSignalAvailable = (student) =>
-  student.hasSignal !== false &&
-  Date.now() - student.lastReadingAt.getTime() <= SIGNAL_TIMEOUT_MS;
+const getSignalAvailable = (student) => {
+  if (student.id === SENSOR_STUDENT_ID) {
+    const latestReading = myData.at(-1);
+    return Boolean(
+      latestReading &&
+      Date.now() - latestReading.timestamp.getTime() <= SIGNAL_TIMEOUT_MS
+    );
+  }
+
+  return student.hasSignal !== false &&
+    Date.now() - student.lastReadingAt.getTime() <= SIGNAL_TIMEOUT_MS;
+};
 
 const getPatternSummary = (student, measurements, activeActivity) => {
   const activityReadings = measurements
@@ -100,10 +117,17 @@ const renderDashboard = () => {
   const student = getStudent();
   const activity = getActiveActivity();
   const measurements = getStudentMeasurements(student);
-  const latestBpm = student.history.at(-1) ?? student.baseline;
+  const liveReading = student.id === SENSOR_STUDENT_ID
+    ? myData.at(-1)
+    : null;
+  const latestBpm = liveReading?.bpm ??
+    (student.id === SENSOR_STUDENT_ID ? null : student.history.at(-1) ?? student.baseline);
   const signalAvailable = getSignalAvailable(student);
-  const difference = latestBpm - student.baseline;
-  const latestDifference = `${difference > 0 ? "+" : ""}${difference} BPM`;
+  const difference = latestBpm === null ? null : latestBpm - student.baseline;
+  const latestDifference = difference === null
+    ? "Ingen aktuell mätning"
+    : `${difference > 0 ? "+" : ""}${difference} BPM`;
+  const latestReadingTime = liveReading?.timestamp ?? student.lastReadingAt;
 
   renderStudentOptions();
   dashboardContent.innerHTML = `
@@ -119,8 +143,10 @@ const renderDashboard = () => {
       </div>
       <div class="sensor-details">
         <div class="latest-reading">
-          <strong>${latestBpm}</strong><span>BPM</span>
-          <small>Senast mätt kl. ${formatClockTime(student.lastReadingAt)}</small>
+          <strong>${latestBpm ?? "—"}</strong><span>BPM</span>
+          <small>${liveReading || student.id !== SENSOR_STUDENT_ID
+            ? `Senast mätt kl. ${formatClockTime(latestReadingTime)}`
+            : "Ingen mätning har kommit in ännu"}</small>
         </div>
         <div class="metric">
           <span>Individuell baslinje</span>
@@ -143,10 +169,14 @@ const renderDashboard = () => {
       </div>
       ${signalAvailable ? "" : `
         <p class="signal-note">
-          Ingen ny signal har kommit in. Visat värde är den senaste mätningen kl.
-          ${formatClockTime(student.lastReadingAt)} och ska inte tolkas som aktuell puls.
+          ${liveReading
+            ? `Signal saknas / Paused. Senaste mätningen kl. ${formatClockTime(latestReadingTime)}; värdet ska inte tolkas som aktuell puls.`
+            : "Signal saknas / Paused. Inväntar första giltiga pulsmätningen från sensorn."}
         </p>
       `}
+      <p class="mqtt-connection-status" id="mqtt-status" role="status">
+        MQTT: ${state.mqttStatus}
+      </p>
     </section>
 
     <section class="chart-card card" aria-labelledby="chart-title">
@@ -154,9 +184,11 @@ const renderDashboard = () => {
         <div>
           <p class="section-kicker">2 · Information och sammanhang</p>
           <h2 id="chart-title">Puls och dagens aktiviteter</h2>
-          <p>En punkt och en aktivitetsstapel per 10-minutersintervall.</p>
+          <p>${student.id === SENSOR_STUDENT_ID
+            ? "Inkomna sensormätningar visas tillsammans med dagens schema."
+            : "Simulerade mätvärden visas tillsammans med dagens schema."}</p>
         </div>
-        <span class="interval-label">Intervall · 10 min</span>
+        <span class="interval-label">${student.id === SENSOR_STUDENT_ID ? "Sensor · MQTT" : "Simulering"}</span>
       </div>
       <div class="chart-legend" aria-label="Diagramförklaring">
         <span><i class="legend-pulse" aria-hidden="true"></i>Puls</span>
@@ -166,7 +198,7 @@ const renderDashboard = () => {
         `).join("")}
       </div>
       <div class="chart-wrap">
-        <canvas id="pulse-chart" role="img" aria-label="Puls och aktivitetskontext över 10-minutersintervall"></canvas>
+        <canvas id="pulse-chart" role="img" aria-label="Puls och aktivitetskontext över dagen"></canvas>
       </div>
       <p class="chart-note">Aktivitetsstaplarna visar sammanhang, inte en bedömning av pulsen.</p>
     </section>
@@ -195,7 +227,8 @@ const renderDashboard = () => {
       canvas,
       student,
       measurements,
-      activitySchedule
+      activitySchedule,
+      student.id === SENSOR_STUDENT_ID ? myData : null
     );
   } else {
     canvas.replaceWith(Object.assign(document.createElement("p"), {
@@ -234,6 +267,8 @@ const handleDashboardClick = (event) => {
 };
 
 const recordMeasurement = (student) => {
+  if (student.id === SENSOR_STUDENT_ID) return;
+
   const activity = getActiveActivity();
   const bpm = getNextReading(student, activity);
   const payload = createSensorPayload(student, bpm, activity);
@@ -250,6 +285,90 @@ const recordMeasurement = (student) => {
   );
 };
 
+const setMqttStatus = (status) => {
+  state.mqttStatus = status;
+  const statusElement = dashboardContent.querySelector("#mqtt-status");
+  if (statusElement) statusElement.textContent = `MQTT: ${status}`;
+};
+
+const handleMqttMessage = (payload) => {
+  let reading;
+
+  try {
+    reading = JSON.parse(payload.toString());
+  } catch (error) {
+    setMqttStatus(`Meddelandet kunde inte läsas: ${error.message}`);
+    return;
+  }
+
+  if (
+    reading?.studentId &&
+    reading.studentId !== SENSOR_STUDENT_ID
+  ) {
+    setMqttStatus("Meddelandet matchar inte den valda sensorprofilen.");
+    return;
+  }
+
+  const bpm = Number(reading?.heartRate?.bpm ?? reading?.bpm);
+  if (!Number.isFinite(bpm) || bpm <= 0) {
+    setMqttStatus("Ansluten, men meddelandet saknar ett giltigt BPM-värde.");
+    return;
+  }
+
+  const payloadTimestamp = new Date(reading.timestamp);
+  const timestamp = Number.isNaN(payloadTimestamp.getTime())
+    ? new Date()
+    : payloadTimestamp;
+  const activity = getActiveActivity();
+  const student = students.find((item) => item.id === SENSOR_STUDENT_ID);
+
+  myData.push({ bpm, timestamp });
+  if (myData.length > MAX_LIVE_READINGS) myData.shift();
+
+  student.lastReadingAt = timestamp;
+  student.hasSignal = true;
+  state.measurements.push({
+    studentId: student.id,
+    bpm,
+    timestamp,
+    activityId: activity.id,
+  });
+  state.measurements = state.measurements.filter(
+    (measurement) => Date.now() - measurement.timestamp.getTime() <= 7 * 24 * 60 * 60 * 1000
+  );
+
+  setMqttStatus("Ansluten – pulsvärde mottaget.");
+  renderDashboard();
+};
+
+const connectMqtt = () => {
+  if (!window.mqtt) {
+    setMqttStatus("MQTT-biblioteket kunde inte laddas.");
+    return;
+  }
+
+  const client = window.mqtt.connect(MQTT_URL, {
+    clientId: `calmwave-${Math.random().toString(16).slice(2)}`,
+    reconnectPeriod: 3000,
+  });
+
+  client.on("connect", () => {
+    setMqttStatus("Ansluten – prenumererar…");
+    client.subscribe(MQTT_TOPIC, (error) => {
+      if (error) {
+        setMqttStatus(`Prenumerationen misslyckades: ${error.message}`);
+        return;
+      }
+      setMqttStatus(`Ansluten och prenumererar på ${MQTT_TOPIC}`);
+    });
+  });
+
+  client.on("message", (_topic, payload) => handleMqttMessage(payload));
+  client.on("reconnect", () => setMqttStatus("Återansluter…"));
+  client.on("error", (error) => setMqttStatus(`Anslutningsfel: ${error.message}`));
+  client.on("close", () => setMqttStatus("Anslutningen stängdes."));
+};
+
 const initialize = () => {
   dashboardDate.textContent = formatDate(new Date());
   seedMeasurementHistory();
@@ -257,6 +376,7 @@ const initialize = () => {
 
   dashboardRoot.addEventListener("change", handleDashboardChange);
   dashboardRoot.addEventListener("click", handleDashboardClick);
+  connectMqtt();
 
   window.setInterval(() => {
     students.forEach(recordMeasurement);

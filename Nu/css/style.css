@@ -263,6 +263,13 @@ select {
   line-height: 1.5;
 }
 
+.mqtt-connection-status {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .chart-card {
   margin-top: 16px;
   padding: 20px 24px 14px;
@@ -491,3 +498,4 @@ select {
     width: 100%;
   }
 }
+

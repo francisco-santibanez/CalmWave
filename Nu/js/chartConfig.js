@@ -52,7 +52,8 @@ export const createContextChart = (
   canvas,
   student,
   measurements,
-  activities
+  activities,
+  myData = null
 ) => {
   const context = canvas.getContext("2d");
 
@@ -61,7 +62,7 @@ export const createContextChart = (
   }
 
   const colors = getThemeColors();
-  const timeline = getTimeline(student);
+  const timeline = myData === null ? getTimeline(student) : [];
 
   const toMinutes = (time) => {
     const [hours, minutes] = time.split(":").map(Number);
@@ -114,22 +115,32 @@ export const createContextChart = (
 });
 
   // Pulsens mätpunkter placeras vid sina verkliga klockslag.
-  const pulseData = timeline.map((point, index) => ({
-  x: index === 0
-    ? toMinutes("00:00")
-    : toMinutes(point.label),
-  y: point.bpm,
-}));
+  const pulseData = myData !== null
+    ? myData.map((point) => ({
+        x: point.timestamp.getHours() * 60 + point.timestamp.getMinutes(),
+        y: point.bpm,
+      }))
+    : timeline.map((point, index) => ({
+        x: index === 0
+          ? toMinutes("00:00")
+          : toMinutes(point.label),
+        y: point.bpm,
+      }));
 
- // Baslinjen börjar 08:00 och ligger konstant på 80 BPM.
+  const liveTimes = (myData ?? []).map(
+    ({ timestamp }) => timestamp.getHours() * 60 + timestamp.getMinutes()
+  );
+  const timeMin = Math.min(toMinutes("08:15"), ...liveTimes);
+  const timeMax = Math.max(toMinutes("14:00"), ...liveTimes);
+
 const baselineData = [
   {
-    x: toMinutes("00:00"),
-    y: 80,
+    x: timeMin,
+    y: student.baseline,
   },
   {
-    x: toMinutes("14:00"),
-    y: 80,
+    x: timeMax,
+    y: student.baseline,
   },
 ];
   
@@ -278,8 +289,8 @@ afterDraw(chart) {
         time: {
           type: "linear",
           position: "bottom",
-          min: toMinutes("08:15"),
-          max: toMinutes("14:00"),
+          min: timeMin,
+          max: timeMax,
 
           border: {
             display: false,
