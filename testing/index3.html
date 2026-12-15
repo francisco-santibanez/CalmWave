@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MQTT-prenumerant</title>
+  </head>
+  <body>
+    <main>
+      <h1>MQTT-prenumerant</h1>
+      <p>Status: <span id="status">Ansluter…</span></p>
+      <p>Topic: <code>mdu/calmwave/sensor/elev</code></p>
+      <h2>Senaste meddelande</h2>
+      <pre id="message">Inga meddelanden ännu.</pre>
+    </main>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script>
+      const topic = "mdu/calmwave/sensor/elev";
+      const status = document.getElementById("status");
+      const message = document.getElementById("message");
+
+      const client = mqtt.connect("wss://test.mosquitto.org:8081/mqtt", {
+        clientId: `calmwave-${Math.random().toString(16).slice(2)}`,
+        reconnectPeriod: 3000,
+      });
+
+      let myData = {};
+
+      client.on("connect", () => {
+        status.textContent = "Ansluten – prenumererar…";
+        client.subscribe(topic, (error) => {
+          status.textContent = error
+            ? `Prenumerationen misslyckades: ${error.message}`
+            : `Ansluten och prenumererar på ${topic}`;
+        });
+      });
+
+      client.on("message", (_receivedTopic, payload) => {
+        if(message.innerText != 'Inga meddelanden ännu.') {
+            myData = JSON.parse(message.innerText).bpm;
+             console.log(myData);
+        }
+
+        message.textContent = payload.toString();
+      });
+
+      client.on("reconnect", () => {
+        status.textContent = "Återansluter…";
+      });
+
+      client.on("error", (error) => {
+        status.textContent = `Anslutningsfel: ${error.message}`;
+      });
+
+      client.on("close", () => {
+        status.textContent = "Anslutningen stängdes.";
+      });
+    </script>
+  </body>
+</html>
