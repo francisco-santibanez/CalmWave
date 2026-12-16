@@ -1,0 +1,372 @@
+/* ============================================================
+   CSS-FILENS ANSVAR:
+   - Styr färger, typsnitt, luft, kort, knappar och diagramytans storlek.
+   - HTML bestämmer VAD som finns på sidan.
+   - CSS bestämmer HUR det ser ut.
+   ============================================================ */
+
+:root {
+  /* Grundfärger (lugn palett) */
+  --cw-bg: #f7f8f6;
+  --cw-surface: #ffffff;
+  --cw-border: #e5e7e2;
+  --cw-text: #242926;
+  --cw-muted: #6c7570;
+
+  /* Funktionsfärger */
+  --cw-sage: #6b9e83;        /* grönt = inom normalspann / återhämtning */
+  --cw-coral: #d96b66;       /* rött/korall = över normalspann / uppförsbacke */
+  --cw-slate: #4f758b;       /* blågrå = huvudkurva (Idag) */
+}
+
+/* Grundstil för hela sidan */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cw-bg);
+  color: var(--cw-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cw-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Kort (vita rutor) */
+.cw-card {
+  background-color: var(--cw-surface);
+  border: 1px solid var(--cw-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(36, 41, 38, 0.03);
+}
+
+.cw-brand { color: var(--cw-slate); letter-spacing: -0.01em; }
+.cw-brand-divider { color: #cbd2cd; }
+.cw-muted-text { color: var(--cw-muted); }
+.cw-muted-border { border-color: var(--cw-border) !important; }
+
+/* Segmented toggle (Upprepande/Oförutsägbart) */
+.cw-segmented {
+  background-color: #eff1ed;
+  border: 1px solid var(--cw-border);
+  border-radius: 999px;
+  padding: 3px;
+  display: inline-flex;
+  gap: 2px;
+}
+.cw-segmented button {
+  border: none;
+  background: transparent;
+  color: var(--cw-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.cw-segmented button.active {
+  background-color: var(--cw-surface);
+  color: var(--cw-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+/* On/off-toggle för "Visa Igår" */
+.cw-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--cw-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.cw-toggle-label input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cw-toggle-ui {
+  width: 38px;
+  height: 22px;
+  background: #cfd6d1;
+  border-radius: 999px;
+  position: relative;
+  transition: background-color 0.2s ease;
+  flex: 0 0 auto;
+}
+.cw-toggle-ui::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+.cw-toggle-label input:checked + .cw-toggle-ui { background: #8aa9bc; }
+.cw-toggle-label input:checked + .cw-toggle-ui::after { transform: translateX(16px); }
+.cw-toggle-label input:focus-visible + .cw-toggle-ui {
+  outline: 2px solid rgba(79, 117, 139, 0.35);
+  outline-offset: 2px;
+}
+
+/* Ämnes-pills (färgnyckel ovanför diagrammet) */
+.cw-subject-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+}
+.cw-subject-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  color: #4e5753;
+  background: #f3f5f2;
+  border: 1px solid #e6e8e4;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+.cw-subject-pill::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 0.4rem;
+  background: #d9dfda;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+/* Färgerna matchar blocken som ritas i diagrammet (se app.js: SUBJECTS) */
+.cw-subject-pill[data-subject="Matematik"]::before { background: rgba(214, 228, 245, 0.95); }
+.cw-subject-pill[data-subject="Svenska"]::before   { background: rgba(250, 232, 201, 0.95); }
+.cw-subject-pill[data-subject="Engelska"]::before  { background: rgba(225, 214, 244, 0.95); }
+.cw-subject-pill[data-subject="SO"]::before        { background: rgba(213, 236, 220, 0.95); }
+.cw-subject-pill[data-subject="Idrott"]::before    { background: rgba(252, 226, 214, 0.95); }
+.cw-subject-pill-break::before { background: rgba(235, 237, 234, 0.9); }
+
+/* Kompakt schemaöversikt som delar färgkod med dagsdiagrammets bakgrund. */
+.cw-schedule-strip {
+  overflow-x: auto;
+}
+.cw-schedule-track {
+  display: flex;
+  min-width: 700px;
+  min-height: 28px;
+  overflow: hidden;
+  border: 1px solid #e4e8e4;
+  border-radius: 8px;
+}
+.cw-schedule-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0 0.25rem;
+  color: #414a45;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.cw-schedule-math { background: rgba(214, 228, 245, 0.75); }
+.cw-schedule-swedish { background: rgba(250, 232, 201, 0.75); }
+.cw-schedule-english { background: rgba(225, 214, 244, 0.75); }
+.cw-schedule-so { background: rgba(213, 236, 220, 0.75); }
+.cw-schedule-sport { background: rgba(252, 226, 214, 0.75); }
+.cw-schedule-break { background: rgba(235, 237, 234, 0.82); }
+
+/* Diagramyta */
+.cw-chart-box {
+  position: relative;
+  width: 100%;
+  height: 360px;
+}
+@media (max-width: 768px) {
+  .cw-chart-box { height: 280px; }
+}
+
+/* Legend-linjer */
+.cw-legend-line { display: inline-block; width: 20px; border-radius: 2px; }
+.cw-line-yesterday { height: 2px; background: #b0b8b3; }
+.cw-line-today { height: 3px; background: var(--cw-slate); }
+.cw-line-rise { height: 3px; background: var(--cw-coral); }
+.cw-line-recovery { height: 3px; background: var(--cw-sage); }
+.cw-legend-current { color: var(--cw-text); font-weight: 500; }
+
+/* Alert-ruta för röda stigande partier */
+.cw-alert {
+  background: #fbf1f0;
+  border: 1px solid #f2dddb;
+  color: #7a3f3c;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.cw-alert strong { color: #6f3532; }
+.cw-alert-muted {
+  background: #f6f8f6;
+  border-color: #e6e9e5;
+  color: #5f6965;
+}
+.cw-alert-muted strong { color: #4f5955; }
+
+/* Fördelningsstapel (röd/grön) */
+.cw-bar-track {
+  height: 14px;
+  width: 100%;
+  background-color: var(--cw-sage);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.cw-bar-red {
+  background-color: var(--cw-coral);
+  height: 100%;
+  transition: width 0.45s ease;
+  min-width: 0;
+}
+.cw-bar-green {
+  background-color: var(--cw-sage);
+  height: 100%;
+  transition: width 0.45s ease;
+}
+
+.cw-coral-text { color: var(--cw-coral); }
+.cw-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.cw-dot-coral { background: var(--cw-coral); }
+.cw-dot-sage { background: var(--cw-sage); }
+
+/* Textfält i dialogkortet */
+.cw-textarea {
+  background-color: #fafbf9;
+  border: 1px solid var(--cw-border);
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: var(--cw-text);
+  resize: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.cw-textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--cw-slate);
+  box-shadow: 0 0 0 3px rgba(79, 117, 139, 0.12);
+  outline: none;
+}
+
+/* Spara-knapp */
+.cw-btn-save {
+  background-color: var(--cw-slate);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+.cw-btn-save:hover { opacity: 0.92; color: #ffffff; }
+
+.cw-saved-hint {
+  color: #3d7a5b;
+  font-size: 0.84rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.cw-saved-hint.visible { opacity: 1; }
+
+/* Små knappar */
+.cw-peak-button { font-size: 0.78rem; }
+
+/* Teknisk footer */
+.cw-subtle-toggle {
+  color: var(--cw-muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+  border-bottom: 1px dashed #cbd2cd;
+  padding-bottom: 1px;
+}
+.cw-subtle-toggle:hover { color: var(--cw-text); }
+.cw-technical-card { max-width: 860px; }
+
+.cw-select {
+  max-width: 260px;
+  font-size: 0.85rem;
+  border-color: var(--cw-border);
+}
+
+/* ------------------------------------------------------------
+   Live MQTT-statuspanel (för test med NodeMCU ESP8266 + MAX30102)
+   ------------------------------------------------------------ */
+.cw-live-panel {
+  border: 1px solid #dbe7e1;
+  background: #f7fbf9;
+  border-radius: 12px;
+  padding: 0.85rem 0.9rem;
+}
+.cw-live-stat {
+  background: #ffffff;
+  border: 1px solid #e6ece9;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  height: 100%;
+}
+.cw-live-stat-label {
+  font-size: 0.72rem;
+  color: var(--cw-muted);
+  margin-bottom: 0.2rem;
+}
+.cw-live-stat-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2f5e4a;
+  line-height: 1.2;
+}
+.cw-live-stat-value-small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #355a74;
+  line-height: 1.35;
+}
+.cw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.cw-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cw-badge-disconnected {
+  color: #7a5a58;
+  background: #fbf1f0;
+  border-color: #f0dddb;
+}
+.cw-badge-connecting {
+  color: #7a6332;
+  background: #fbf7ea;
+  border-color: #efe3bf;
+}
+.cw-badge-connected {
+  color: #2f6a50;
+  background: #edf7f2;
+  border-color: #d7e9df;
+}
+.cw-mqtt-quick {
+  background: #f8faf9;
+  border: 1px solid #e7ece9;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+}

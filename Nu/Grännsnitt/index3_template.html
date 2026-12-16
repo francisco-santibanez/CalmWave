@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MQTT-prenumerant</title>
+  </head>
+  <body>
+    <main>
+      <h1>MQTT-prenumerant</h1>
+      <p>Status: <span id="status">Ansluter…</span></p>
+      <p>Topic: <code>mdu/calmwave/sensor/elev</code></p>
+      <h2>Senaste meddelande</h2>
+      <pre id="message">Inga meddelanden ännu.</pre>
+      <h2>Puls över tid</h2>
+      <div style="max-width: 800px; height: 320px;">
+        <canvas
+          id="pulse-chart"
+          role="img"
+          aria-label="Linjediagram över inkommande pulsmätningar i BPM"
+        ></canvas>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script>
+      const topic = "mdu/calmwave/sensor/elev";
+      const status = document.getElementById("status");
+      const message = document.getElementById("message");
+      const maxDataPoints = 20;
+      const myData = [];
+      const labels = [];
+      const pulseChart = new Chart(document.getElementById("pulse-chart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Puls (BPM)",
+              data: myData,
+              borderColor: "#6DBF92",
+              backgroundColor: "rgba(109, 191, 146, 0.2)",
+              borderWidth: 2,
+              pointRadius: 3,
+              tension: 0.3,
+              fill: true,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              title: { display: true, text: "BPM" },
+              beginAtZero: false,
+            },
+          },
+        },
+      });
+
+      const client = mqtt.connect("wss://test.mosquitto.org:8081/mqtt", {
+        clientId: `calmwave-${Math.random().toString(16).slice(2)}`,
+        reconnectPeriod: 3000,
+      });
+
+      client.on("connect", () => {
+        status.textContent = "Ansluten – prenumererar…";
+        client.subscribe(topic, (error) => {
+          status.textContent = error
+            ? `Prenumerationen misslyckades: ${error.message}`
+            : `Ansluten och prenumererar på ${topic}`;
+        });
+      });
+
+      client.on("message", (_receivedTopic, payload) => {
+        const payloadText = payload.toString();
+        message.textContent = payloadText;
+        let reading;
+
+        try {
+          reading = JSON.parse(payloadText);
+        } catch (error) {
+          status.textContent = `Meddelandet kunde inte läsas: ${error.message}`;
+          return;
+        }
+
+        const bpm = reading && typeof reading === "object"
+          ? Number(reading.bpm)
+          : Number.NaN;
+        if (!Number.isFinite(bpm) || bpm <= 0) {
+          status.textContent = "Meddelandet saknar ett giltigt BPM-värde.";
+          return;
+        }
+
+        myData.push(bpm);
+        labels.push(new Date().toLocaleTimeString("sv-SE", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }));
+
+        if (myData.length > maxDataPoints) {
+          myData.shift();
+          labels.shift();
+        }
+
+        pulseChart.update();
+      });
+
+      client.on("reconnect", () => {
+        status.textContent = "Återansluter…";
+      });
+
+      client.on("error", (error) => {
+        status.textContent = `Anslutningsfel: ${error.message}`;
+      });
+
+      client.on("close", () => {
+        status.textContent = "Anslutningen stängdes.";
+      });
+    </script>
+  </body>
+</html>

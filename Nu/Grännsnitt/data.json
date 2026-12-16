@@ -1,0 +1,7 @@
+{
+  "source": "pulse_sensor",
+  "receivedAt": "2026-12-16T09:40:00Z",
+  "data": {
+    "bpm": 91
+  }
+}

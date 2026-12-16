@@ -27,8 +27,8 @@
 MAX30105 particleSensor;
 
 // ====== 1) WIFI SETTINGS (CHANGE THESE) ======
-const char* WIFI_SSID = "MDU_guest";      // must be 2.4 GHz
-const char* WIFI_PASS = "Peach202612";
+const char* WIFI_SSID = "__";      // must be 2.4 GHz
+const char* WIFI_PASS = "__";
 
 // ====== 2) MQTT / MOSQUITTO SETTINGS (CHANGE THESE) ======
 // Option A (public broker, easy for testing): "test.mosquitto.org"

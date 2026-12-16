@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalmWave – Lärardashboard (Skoldagsöversikt)</title>
+
+  <!-- ============================================================
+       HTML-FILENS ANSVAR:
+       - Skapar strukturen på sidan (rubriker, rutor, knappar, canvas).
+       - Innehåller INGEN designlogik och INGEN beräkningslogik.
+       - Länkar in CSS (utseende) och JavaScript (beteende/data).
+       ============================================================ -->
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5: hjälper till med grid/layout och collapse -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Vår egen CSS (utseende/färger/layout) -->
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="cw-container px-3 py-4 py-md-5">
+
+    <!-- ==========================================================
+         DEL 1: HUVUDDIAGRAM
+         - Visar puls/BPM över skoldagen.
+         - Färgblock i bakgrunden visar vilket ämne som pågår.
+         - Kurvan är huvudfokus (tunnare stödlinjer/block i bakgrund).
+         ========================================================== -->
+    <section class="cw-card p-3 p-md-4 mb-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-3 mb-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="fw-semibold cw-brand">CalmWave</span>
+            <span class="cw-brand-divider">/</span>
+            <h1 class="h5 mb-0 fw-semibold">Live puls · MAX30102</h1>
+          </div>
+          <p class="small mb-0 mt-1 cw-muted-text">
+            Grafen visar live-BPM från NodeMCU/ESP8266. <code>mosquitto_sub</code> lyssnar på MQTT/TCP-port 1883 och en lokal bridge skickar in värdena här – utan WebSocket. Den senaste punkten visar nuvärdet, och linjen visar om pulsen är på väg upp eller ner.
+          </p>
+        </div>
+
+        <!-- Kontroller: läraren kan välja mönster och visa/dölja jämförelsekurvan -->
+        <div class="d-flex flex-column align-items-start align-items-lg-end gap-2">
+          <div class="cw-segmented" role="group" aria-label="Välj mönster">
+            <button type="button" id="btnPatternRecurring">Upprepande mönster</button>
+            <button type="button" id="btnPatternRandom">Oförutsägbart mönster</button>
+            <button type="button" id="btnLiveMode" class="active">Live</button>
+          </div>
+
+          <!-- NY justering: on/off-toggle för svagare jämförelsekurva (Igår) -->
+          <label class="cw-toggle-label" for="toggleYesterday">
+            <input type="checkbox" id="toggleYesterday" checked />
+            <span class="cw-toggle-ui" aria-hidden="true"></span>
+            <span>Visa Igår (svagare jämförelsekurva)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Ämnesöversikt (färgblock). Detta gör det lätt att koppla kurvan till lektion. -->
+      <div class="cw-subject-legend mb-3" aria-label="Ämnen under skoldagen">
+        <span class="cw-subject-pill" data-subject="Matematik">Matematik</span>
+        <span class="cw-subject-pill" data-subject="Svenska">Svenska</span>
+        <span class="cw-subject-pill" data-subject="Engelska">Engelska</span>
+        <span class="cw-subject-pill" data-subject="SO">SO</span>
+        <span class="cw-subject-pill" data-subject="Idrott">Idrott</span>
+        <span class="cw-subject-pill cw-subject-pill-break">Rast / Lunch</span>
+      </div>
+
+      <!-- Teckenförklaring för kurvorna -->
+      <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4 small mb-3 cw-muted-text">
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="cw-legend-line cw-line-yesterday"></span>
+          Igår (jämförelse)
+        </span>
+        <span class="d-inline-flex align-items-center gap-2 cw-legend-current">
+          <span class="cw-legend-line cw-line-today"></span>
+          Idag (huvudkurva)
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="cw-legend-line cw-line-rise"></span>
+          Uppförsbacke (puls stiger)
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="cw-legend-line cw-line-recovery"></span>
+          Nedförsbacke (återhämtning)
+        </span>
+      </div>
+
+      <div class="cw-schedule-strip mb-2" role="group" aria-label="Dagens schema från 08:15 till 14:35">
+        <div class="d-flex justify-content-between small cw-muted-text mb-1">
+          <span>08:15</span>
+          <span>Dagens schema</span>
+          <span>14:35</span>
+        </div>
+        <div class="cw-schedule-track" role="img" aria-label="Matematik, rast, svenska, rast, engelska, lunch, SO, rast och idrott">
+          <span class="cw-schedule-segment cw-schedule-math" style="flex-basis:15.79%">Matematik</span>
+          <span class="cw-schedule-segment cw-schedule-break" style="flex-basis:5.26%" title="Förmiddagsrast"></span>
+          <span class="cw-schedule-segment cw-schedule-swedish" style="flex-basis:15.79%">Svenska</span>
+          <span class="cw-schedule-segment cw-schedule-break" style="flex-basis:2.63%" title="Kort rast"></span>
+          <span class="cw-schedule-segment cw-schedule-english" style="flex-basis:13.16%">Engelska</span>
+          <span class="cw-schedule-segment cw-schedule-break" style="flex-basis:13.16%" title="Lunch"></span>
+          <span class="cw-schedule-segment cw-schedule-so" style="flex-basis:15.79%">SO</span>
+          <span class="cw-schedule-segment cw-schedule-break" style="flex-basis:2.63%" title="Kort rast"></span>
+          <span class="cw-schedule-segment cw-schedule-sport" style="flex-basis:15.79%">Idrott</span>
+        </div>
+      </div>
+
+      <!-- Canvas: Chart.js ritar diagrammet här. HTML skapar ytan, JS ritar innehållet. -->
+      <div class="cw-chart-box">
+        <canvas id="pulseChart" aria-label="Linjediagram över puls under skoldagen" role="img"></canvas>
+      </div>
+
+      <!-- Tydlig live-status för MQTT / NodeMCU / MAX30102.
+           Rutorna är anpassade efter fälten i meddelandet som tickar in
+           via mosquitto_sub: bpm, avgBpm, spo2, ir, red, finger + antal. -->
+      <div class="cw-live-panel mt-3" aria-live="polite">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <div class="small fw-semibold">Live-sensorstatus (NodeMCU ESP8266 + MAX30102)</div>
+            <div class="small cw-muted-text">Topic: <code id="mqttTopicDisplay">mdu/calmwave/sensor/elev</code></div>
+            <div class="small cw-muted-text">MQTT/TCP: <code id="mqttBrokerDisplayInline">test.mosquitto.org:1883</code> via <code>mosquitto_sub</code></div>
+            <div class="small cw-muted-text">Lokal bridge: <code id="cwBridgeDisplay">http://127.0.0.1:8787/api/latest</code></div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span id="mqttConnectionBadge" class="cw-badge cw-badge-disconnected">Ej ansluten</span>
+          </div>
+        </div>
+
+        <div class="row g-2 row-cols-2 row-cols-md-3">
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Senaste BPM</div>
+              <div id="mqttLastBpm" class="cw-live-stat-value">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Medel BPM (avgBpm)</div>
+              <div id="mqttAvgBpm" class="cw-live-stat-value">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Antal meddelanden</div>
+              <div id="mqttMessageCount" class="cw-live-stat-value">0</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Senast mottaget</div>
+              <div id="mqttLastMessageTime" class="cw-live-stat-value cw-live-stat-value-small">Ingen data ännu</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">SpO₂</div>
+              <div id="mqttSpo2" class="cw-live-stat-value">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Finger på sensor</div>
+              <div id="mqttFinger" class="cw-live-stat-value cw-live-stat-value-small">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">IR (råsignal)</div>
+              <div id="mqttIr" class="cw-live-stat-value cw-live-stat-value-small">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">RED (råsignal)</div>
+              <div id="mqttRed" class="cw-live-stat-value cw-live-stat-value-small">--</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="cw-live-stat">
+              <div class="cw-live-stat-label">Sensor</div>
+              <div class="cw-live-stat-value cw-live-stat-value-small">MAX30102 (BPM)</div>
+            </div>
+          </div>
+        </div>
+
+        <p id="mqttLiveStatus" class="small mt-2 mb-0 cw-muted-text">
+          Ansluter...
+        </p>
+      </div>
+
+      <!-- NY justering: tydligt meddelande om röda stigande partier -->
+      <div id="risingAlert" class="cw-alert mt-3" aria-live="polite">
+        <strong>Röda stigande partier:</strong> <span id="risingAlertText">Läser in...</span>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         DEL 2 + 3: FÖRDELNING OCH DIALOG
+         - Del 2: hur stor del av tiden som är röd/grön.
+         - Del 3: lärarens/elevens anteckning om vald topp.
+         ========================================================== -->
+    <div class="row g-4 align-items-stretch">
+
+      <!-- DEL 2: Fördelning under skoldagen/lektionen -->
+      <div class="col-12 col-lg-5">
+        <section class="cw-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            <h2 class="h6 fw-semibold mb-1">Fördelning under skoldagen</h2>
+            <p class="small mb-4 cw-muted-text">
+              Visar hur många minuter som ligger över normalspannet (rött) och inom normalspannet (grönt).
+              Normalspann i detta exempel: <strong>62–82 BPM</strong>.
+            </p>
+
+            <!-- IGÅR -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-baseline mb-1">
+                <span class="fw-medium small">Igår</span>
+                <span id="yesterdayRatioLabel" class="small fw-semibold cw-coral-text">0 % i topp</span>
+              </div>
+              <div class="cw-bar-track" role="img" aria-label="Fördelning igår">
+                <div id="yesterdayRedBar" class="cw-bar-red" style="width:0%"></div>
+                <div id="yesterdayGreenBar" class="cw-bar-green" style="width:100%"></div>
+              </div>
+              <p id="yesterdaySummaryText" class="small mt-2 mb-0 cw-muted-text">Läser in...</p>
+            </div>
+
+            <!-- IDAG -->
+            <div>
+              <div class="d-flex justify-content-between align-items-baseline mb-1">
+                <span class="fw-medium small">Idag</span>
+                <span id="todayRatioLabel" class="small fw-semibold cw-coral-text">0 % i topp</span>
+              </div>
+              <div class="cw-bar-track" role="img" aria-label="Fördelning idag">
+                <div id="todayRedBar" class="cw-bar-red" style="width:0%"></div>
+                <div id="todayGreenBar" class="cw-bar-green" style="width:100%"></div>
+              </div>
+              <p id="todaySummaryText" class="small mt-2 mb-0 cw-muted-text">Läser in...</p>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 pt-3 mt-4 border-top small cw-muted-border">
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="cw-dot cw-dot-coral"></span> Över normalspann (rött)
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <span class="cw-dot cw-dot-sage"></span> Inom normalspann (grönt)
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- DEL 3: Dialog/reflektion -->
+      <div class="col-12 col-lg-7">
+        <section class="cw-card p-3 p-md-4 h-100">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <span class="small d-block cw-muted-text">Synk &amp; dialog kring vald topp</span>
+              <h2 id="dialogPeakHeading" class="h6 fw-semibold mb-0">Ingen topp vald</h2>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" id="btnSelectYesterdayPeak" class="btn btn-sm btn-outline-secondary rounded-pill px-3 cw-peak-button">Igårs topp</button>
+              <button type="button" id="btnSelectTodayPeak" class="btn btn-sm btn-outline-secondary rounded-pill px-3 cw-peak-button">Idags topp</button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="inputStudentReason" class="form-label small fw-medium mb-1">
+              Elevens ord <span class="fw-normal cw-muted-text">(Varför gick kurvan upp?)</span>
+            </label>
+            <textarea id="inputStudentReason" class="form-control cw-textarea" rows="2" placeholder="Skriv kort vad eleven upplevde hände..."></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="inputJointRecovery" class="form-label small fw-medium mb-1">
+              Lärare &amp; elev tillsammans <span class="fw-normal cw-muted-text">(Vad hjälpte kurvan att gå ner?)</span>
+            </label>
+            <textarea id="inputJointRecovery" class="form-control cw-textarea" rows="2" placeholder="Skriv vad som hjälpte..."></textarea>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" id="btnSaveReflection" class="cw-btn-save">Spara reflektion</button>
+            <span id="reflectionSavedHint" class="cw-saved-hint">Sparad och markerad i diagrammet</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         DISKRET TEKNIKDEL: MQTT / live-koppling
+         - Visar hur riktiga sensordata kan kopplas in.
+         - Topic mdu/calmwave/sensor/elev är samma som i
+           index3_template.html (den enkla MQTT-exempelfilen).
+         - mosquitto_sub (port 1883) + lokal bridge ersätter WebSocket.
+         ========================================================== -->
+    <footer class="mt-4 pt-2 text-center">
+      <a class="cw-subtle-toggle" data-bs-toggle="collapse" href="#mqttTechnicalCollapse" role="button" aria-expanded="false" aria-controls="mqttTechnicalCollapse">
+        Visa MQTT / Live-koppling
+      </a>
+
+      <div class="collapse mt-3 text-start" id="mqttTechnicalCollapse">
+        <div class="cw-card p-3 mx-auto cw-technical-card">
+          <p class="small cw-muted-text mb-2">
+            <strong>Koppling till template:</strong> <code>index3_template.html</code> visar samma MQTT-idé i en enklare fil
+            (<code>myData</code> + <code>reading.bpm</code>). Denna dashboard använder samma topic: <code>mdu/calmwave/sensor/elev</code>.
+            Här används <strong>ingen WebSocket</strong>: <code>mosquitto_sub</code> lyssnar på port 1883 och en lokal bridge läser meddelandena.
+          </p>
+
+          <div class="cw-mqtt-quick mb-3">
+            <div class="small"><span class="cw-muted-text">ESP8266 (MQTT/TCP):</span> <code>test.mosquitto.org:1883</code></div>
+            <div class="small"><span class="cw-muted-text">Terminal (som du ser ticka):</span> <code>mosquitto_sub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -v</code></div>
+            <div class="small"><span class="cw-muted-text">Lokal bridge (HTTP):</span> <code id="mqttBrokerDisplay">http://127.0.0.1:8787/api/latest</code></div>
+            <div class="small"><span class="cw-muted-text">Topic:</span> <code id="mqttTopicDisplayFooter">mdu/calmwave/sensor/elev</code></div>
+            <div class="small"><span class="cw-muted-text">Förväntat meddelande från NodeMCU:</span> <code>{"bpm":72.3,"avgBpm":74,"spo2":0,"ir":12345,"red":6789,"finger":true}</code></div>
+            <div class="small"><span class="cw-muted-text">Starta bridge:</span> <code>node server.js</code> · öppna sedan <code>http://localhost:8787</code></div>
+          </div>
+
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+              <label class="form-label small mb-1 cw-muted-text" for="mqttUrlInput">Lokal bridge (HTTP – läser mosquitto_sub)</label>
+              <input id="mqttUrlInput" type="text" class="form-control form-control-sm" value="http://127.0.0.1:8787/api/latest" />
+              <div class="form-text cw-muted-text">Ingen WebSocket används. <code>server.js</code> kör <code>mosquitto_sub</code> mot <code>test.mosquitto.org:1883</code> och sidan hämtar datan härifrån.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small mb-1 cw-muted-text" for="mqttTopicInput">Topic (NodeMCU/ESP8266)</label>
+              <input id="mqttTopicInput" type="text" class="form-control form-control-sm" value="mdu/calmwave/sensor/elev" />
+              <div class="form-text cw-muted-text">Topicen sätts i <code>server.js</code>; sidan visar samma värde automatiskt.</div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" id="btnSimulatePulse" class="btn btn-sm btn-outline-primary">Testa data.json</button>
+            <span class="small cw-muted-text align-self-center">Tips: om du kör lokalt via fil kan “Testa data.json” blockeras i vissa webbläsare. MQTT fungerar ändå.</span>
+          </div>
+
+          <div id="mqttTechStatus" class="small mt-3 cw-muted-text">
+            Status: väntar på anslutning. När NodeMCU ESP8266 + MAX30102 skickar BPM till topicen ska “Senaste BPM” uppdateras ovanför.
+          </div>
+          <div class="small mt-2 cw-muted-text">
+            <span class="fw-medium">Senaste MQTT-meddelande:</span>
+            <code id="mqttLastPayload">--</code>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       SCRIPT (JavaScript-bibliotek + vår egen logik)
+       - Bootstrap JS: behövs för collapse (visa/dölj teknikpanelen).
+       - Chart.js: ritar diagrammet.
+       - app.js: VÅR egen kod (data, beräkningar, klick, live-hämtning).
+       - Ingen mqtt.js/WebSocket: server.js kör mosquitto_sub mot 1883
+         och app.js hämtar /api/latest via vanlig HTTP.
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
