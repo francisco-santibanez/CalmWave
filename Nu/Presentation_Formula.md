@@ -35,7 +35,13 @@ JSON ut till MQTT:
 Att prata fritt om: Att NodeMCU inte bara skickar bpm, utan även medelvärde (avgBpm), om fingret är på (finger) och råsignalerna (ir/red) så att gränssnittet kan visa sensorstatus i realtid.
 
 ### Slide 5: Git, GitHub, README & BOM (Person 2)
-(Samma som tidigare: git clone, git pull, git status, git add ., git commit -m "...", git push origin master, samt README.md + BOM.)
+På sliden:
+Samarbete i Git:
+git clone https://... & git pull
+git status → git add . → git commit -m "..." → git push origin master
+Dokumentation i repot: Steg-för-steg-README.md + BOM (komponentlista) + kod
+(Skärmdump: Ert GitHub-repo med README och BOM)
+Att prata fritt om: Hur alla 4 kunde jobba i samma repo utan krockar, och att målet med README och BOM är att nästa års studenter ska kunna bygga exakt samma sak steg för steg.
 
 ### Slide 6: Del 3 – MQTT i terminal & vår lokala Bridge (Person 3)
 På sliden:
