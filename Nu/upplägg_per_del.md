@@ -43,7 +43,7 @@ mosquitto_sub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -v
 - Skicka testdata (Publisher):
 mosquitto_pub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -m "hello from mac"
 
-#### Protokollbrygga till webben (viktig kursinsikt): I terminalen kör Mosquitto vanlig MQTT på port 1883, medan webbläsaren använder MQTT över WebSockets (wss://test.mosquitto.org:8081/mqtt) via MQTT.js.
+#### Protokollbrygga till webben (viktig kursinsikt): I terminalen kör Mosquitto vanlig MQTT på port 1883
 
 #### Övergång till Person 4: "Nu har vi bevisat i terminalen att meddelanden kommer fram i realtid via MQTT. Men råa siffror och JSON-strängar hjälper ingen i ett klassrum – så [Person 4] visar nu hur vi omvandlar datan till ett lugnt gränssnitt och kör vår demo."
 
