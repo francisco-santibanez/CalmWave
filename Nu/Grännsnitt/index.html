@@ -128,7 +128,7 @@
             <div class="small cw-muted-text">Lokal bridge: <code id="cwBridgeDisplay">http://127.0.0.1:8787/api/latest</code></div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span id="mqttConnectionBadge" class="cw-badge cw-badge-disconnected">Ej ansluten</span>
+            <span id="mqttConnectionBadge" class="cw-badge cw-badge-connecting">Ansluter (mosquitto_sub)</span>
           </div>
         </div>
 
@@ -190,7 +190,7 @@
         </div>
 
         <p id="mqttLiveStatus" class="small mt-2 mb-0 cw-muted-text">
-          Ansluter...
+          Ansluter via: <code>mosquitto_sub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -v</code>
         </p>
       </div>
 

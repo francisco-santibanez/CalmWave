@@ -1097,8 +1097,12 @@ function applyBridgeSnapshot(snapshot) {
   updateMqttDisplays({ url: state.bridgeUrl, topic: snapshot.topic, broker: snapshot.broker });
   updateStatsFromSnapshot(snapshot);
 
-  if (snapshot.connected) setMqttConnectionBadge("cw-badge-connected", "Ansluten (1883)");
-  else setMqttConnectionBadge("cw-badge-disconnected", "Ej ansluten");
+  if (snapshot.connected) {
+    const label = snapshot.messageCount > 0 ? "mosquitto_sub ansluten" : "mosquitto_sub körs";
+    setMqttConnectionBadge("cw-badge-connected", label);
+  } else {
+    setMqttConnectionBadge("cw-badge-disconnected", "Ej ansluten");
+  }
   setMqttStatus(snapshot.status || "Väntar på data från mosquitto_sub …");
 
   // Om bridge-servern startades om: börja med en tom punktlista.
@@ -1142,7 +1146,7 @@ function pollBridge() {
     .catch((error) => {
       if (!state.liveFeedActive) return;
       setMqttConnectionBadge("cw-badge-disconnected", "Bridge saknas");
-      setMqttStatus(`Kan inte läsa live-datan (${error.message}). Starta bridge med: node server.js`);
+      setMqttStatus(`Kan inte läsa live-datan (${error.message}). Starta bridge med: node server.js (den kör: mosquitto_sub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -v)`);
     })
     .finally(() => {
       if (state.liveFeedActive) {
@@ -1177,7 +1181,7 @@ function startLiveFeed() {
     broker: "test.mosquitto.org:1883 (mosquitto_sub)"
   });
   setMqttConnectionBadge("cw-badge-connecting", "Ansluter...");
-  setMqttStatus("Ansluter till lokal bridge (mosquitto_sub på port 1883)...");
+  setMqttStatus(`Startar: mosquitto_sub -h test.mosquitto.org -p 1883 -t ${topic} -v (via lokal bridge)`);
   pollBridge();
 }
 
@@ -1218,8 +1222,8 @@ function init() {
   buildChart();             // rita tom live-graf
   resetToLiveMode();        // sätt live-läge och uppdatera alla delar av UI:t
 
-  setMqttConnectionBadge("cw-badge-disconnected", "Ej ansluten");
-  setMqttStatus("Ansluter...");
+  setMqttConnectionBadge("cw-badge-connecting", "Ansluter (mosquitto_sub)");
+  setMqttStatus("Ansluter via: mosquitto_sub -h test.mosquitto.org -p 1883 -t mdu/calmwave/sensor/elev -v");
 
   // Auto-anslut: hämta mosquitto_sub-datan från den lokala bridge:n.
   startLiveFeed();

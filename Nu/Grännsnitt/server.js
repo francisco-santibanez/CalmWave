@@ -137,12 +137,13 @@ function handleLine(line) {
     }
   }
 
+  const cmd = `mosquitto_sub -h ${CONFIG.mqttHost} -p ${CONFIG.mqttPort} -t ${CONFIG.topic} -v`;
   if (snapshot.lastFinger === false) {
-    snapshot.status = "Ansluten · finger saknas, väntar på pulsdata.";
+    snapshot.status = `Ansluten: ${cmd} · finger saknas, väntar på pulsdata.`;
   } else if (snapshot.lastBpm >= CONFIG.minBpm && snapshot.lastBpm <= CONFIG.maxBpm) {
-    snapshot.status = `Ansluten · senaste BPM ${Math.round(snapshot.lastBpm)} · ${snapshot.lastReceivedTime}`;
+    snapshot.status = `Ansluten: ${cmd} · senaste BPM ${Math.round(snapshot.lastBpm)} · ${snapshot.lastReceivedTime}`;
   } else {
-    snapshot.status = `Ansluten · väntar på giltigt BPM (${CONFIG.minBpm}–${CONFIG.maxBpm}) · ${CONFIG.topic}`;
+    snapshot.status = `Ansluten: ${cmd} · väntar på giltigt BPM (${CONFIG.minBpm}–${CONFIG.maxBpm}).`;
   }
 }
 
@@ -163,7 +164,7 @@ function startSubscriber() {
     "-v"
   ];
 
-  snapshot.status = `mosquitto_sub körs · väntar på första meddelandet från ${snapshot.broker} …`;
+  snapshot.status = `Ansluten (startad): mosquitto_sub -h ${CONFIG.mqttHost} -p ${CONFIG.mqttPort} -t ${CONFIG.topic} -v · väntar på första meddelandet …`;
   snapshot.connected = true; // processen lever; första meddelandet bekräftar topicen
   subscriber = spawn("mosquitto_sub", args, { stdio: ["ignore", "pipe", "pipe"] });
 
@@ -195,7 +196,7 @@ function startSubscriber() {
     if (shuttingDown) return;
     subscriber = null;
     snapshot.connected = false;
-    snapshot.status = `mosquitto_sub avslutades (kod ${code}). Försöker igen …`;
+    snapshot.status = `mosquitto_sub avslutades (kod ${code}). Försöker igen: mosquitto_sub -h ${CONFIG.mqttHost} -p ${CONFIG.mqttPort} -t ${CONFIG.topic} -v`;
     if (reconnectTimer) clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(startSubscriber, CONFIG.reconnectMs);
   });
